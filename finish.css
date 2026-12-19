@@ -1,0 +1,326 @@
+/* Shared studio lighting and materials for the stage and student pages. */
+:root {
+  --gold: #ffcf41;
+  --ink-2: #bdc0c8;
+  --graphite: linear-gradient(125deg,#28292c 0%,#191a1e 33%,#121315 68%,#18191b);
+  --rim: linear-gradient(128deg,#626367,#2c2d30 26%,#1d1e21 55%,#48494d 81%,#222326);
+  --edge-light: inset 0 1px #ffffff12, inset 0 -1px #000a;
+  --stage-light: radial-gradient(ellipse 64% 65% at 47% 5%,#24242666,transparent),
+                 radial-gradient(ellipse 68% 65% at 52% 80%,#3226172b,transparent),#090a0c;
+  --alloy: linear-gradient(180deg,#36373b,#232428 42%,#1e1f21 94%,#2d2e31);
+  --enamel: linear-gradient(176deg,#ffed9f 0%,#ffdb58 10%,#ffcc32 58%,#ffbe15 93%,#ffdd63 100%);
+  --grain: repeating-linear-gradient(0deg,#fff1d806 0,transparent 1px,transparent 3px,#00000008 4px);
+}
+body, .stu-body {background:var(--stage-light); background-attachment:fixed}
+.topbar, .stu-topbar {
+  background:linear-gradient(177deg,#1a1b1e,#101114 64%,#131416);
+  border-bottom-color:#ffffff1a;
+  box-shadow:0 5px 22px #0005,0 1px #000,inset 0 -1px #ffffff04;
+}
+.map-node.active, .stu-tab.active {text-shadow:0 1px 12px #ffc32842}
+.map-node.active:after, .stu-tab.active:after {
+  background:linear-gradient(90deg,#a66413,#ffdd6f 23%,#fff7d6 50%,#ffdd6f 77%,#a66413);
+  box-shadow:0 -1px 14px #ffc32877,0 0 3px #ffb30080;
+}
+#btn-student-qr {
+  border:1px solid #ffffff20; border-radius:.65em;
+  padding:.46em .82em; color:#eeeef1;
+  background:linear-gradient(175deg,#28292b,#161719);
+  box-shadow:var(--edge-light),0 3px 6px #0005;
+}
+#btn-student-qr .icon {color:var(--gold)}
+.btn, .projection .btn, .projection .btn:hover {
+  background:var(--alloy); color:var(--paper); border-color:#ffffff21;
+  box-shadow:var(--edge-light),0 2px #070709,0 5px 9px #0007;
+}
+.btn.btn-primary, .projection .btn-primary:hover, .btn-vote.voted, .stu-pick-btn.selected {
+  color:#211501; background:var(--enamel); border-color:#ffdf74 #f5bc29 #d59202;
+  text-shadow:0 1px #fff6;
+  box-shadow:inset 0 1px 1px #fff8, inset 0 -1px 1px #ffefaf9e,
+    0 3px 0 #98600b, 0 4px 2px #170f01,0 8px 16px #0008,0 9px 32px #ffb60018;
+}
+.btn:not(:disabled):hover {filter:brightness(1.09); transform:translateY(-1px)}
+.btn:not(:disabled):active {transform:translateY(2px); box-shadow:inset 0 1px 4px #0004,0 1px 1px #0009}
+.text-input, .segment, .stu-clock-chip {
+  background:#0e0f11; box-shadow:inset 0 3px 7px #0008,0 1px #ffffff0c;
+}
+.sheet, .tool-list, .gate-card, .stu-auth-card, .stu-blindbox-hero {
+  background:var(--graphite) padding-box,var(--rim) border-box;
+  border:1px solid transparent;
+  box-shadow:var(--edge-light),0 6px 12px #0006,0 30px 70px #0009;
+}
+.sheet .card, .sheet .bot-card, .sheet .kt-sign, .stu-main .card, .spm-item {
+  background:linear-gradient(150deg,#27282c,#1b1c1e 60%,#191a1d);
+  box-shadow:var(--edge-light),0 7px 14px #0003;
+}
+.scene-foot {border-top-color:#ffffff1c; box-shadow:0 -1px #0008}
+.stamp b {text-shadow:0 1px 3px #0009}
+
+/* Most sprite sheets are two by two. The three prizes occupy a single row. */
+.object-art {
+  aspect-ratio:1; flex:none; background-size:200% 200%; background-repeat:no-repeat;
+  filter:drop-shadow(0 7px 5px #0009);
+}
+.art-tokens {background-image:url(media/atelier/tokens.webp)}
+.art-assistants {background-image:url(media/atelier/assistants.webp)}
+.art-hardware {background-image:url(media/atelier/hardware.webp)}
+.tile-1 {background-position:100% 0}
+.tile-2 {background-position:0 100%}
+.tile-3 {background-position:100% 100%}
+.art-prizes {background-image:url(media/atelier/prizes.webp); background-size:300% 100%}
+.art-prizes.tile-1 {background-position:50% 0}
+.art-prizes.tile-2 {background-position:100% 0}
+.bot-card>.object-art {width:clamp(70px,10dvh,112px); margin-bottom:.8em}
+.sbi-top .object-art {width:48px}
+.kt-sign .object-art {width:clamp(38px,5.5dvh,66px); margin-bottom:.5em}
+.sheet .prize-visual-card, .spm-item:not(.rank-1) {
+  background:radial-gradient(ellipse 54% 49% at 50% 28%,#514b3c70,transparent),var(--graphite);
+}
+.sheet .prize-visual-card h4 {text-wrap:balance; line-height:1.36}
+.sheet .prize-visual-card .art-prizes, .spm-item .art-prizes {filter:brightness(1.16) drop-shadow(0 6px 5px #000a)}
+.draw-hint .object-art, .text-link .object-art {width:1.9em}
+.results h1, .sprint h1 {display:flex; align-items:center; justify-content:center; gap:.28em}
+.results h1 .object-art, .sprint h1 .object-art {width:1.32em}
+.sprint h1 .object-art {margin-left:-.35em}
+
+/* Entrance, poster and the dark shelf under the three objects. */
+.gate-overlay {
+  background:radial-gradient(ellipse 46% 55% at 68% 52%,#37271948,transparent),
+             radial-gradient(ellipse 64% 64% at 31% 28%,#25262a80,transparent),#07080a;
+  isolation:isolate; padding:4vw; overflow:auto; align-items:safe center;
+}
+.gate-card {order:-1; width:min(460px,43%); padding:clamp(26px,3vw,46px)}
+.gate-art, .cover-art img, .closing img, .po-art, .stu-box-art {
+  mix-blend-mode:screen; pointer-events:none;
+  mask-image:linear-gradient(#000 88%,transparent 100%),linear-gradient(90deg,transparent,#000 8% 92%,transparent);
+  mask-composite:intersect;
+}
+.gate-brand .edition {font-size:clamp(10px,.86vw,12px); gap:9px}
+.gate-brand .edition i {width:18px}
+.gate-brand .brand-logo {width:clamp(76px,6.5vw,104px)}
+.gate-art {width:min(55%,880px,106dvh); margin-left:2vw}
+.cover-art {
+  background:radial-gradient(ellipse 36% 45% at 72% 57%,#d3892516,transparent),
+             radial-gradient(ellipse 49% 70% at 25% 17%,#2123299c,transparent),
+             linear-gradient(160deg,#0d0e10 5%,#060608 60%,#100e0d);
+}
+.cover-art img {animation:none; top:52%; left:72%; width:min(54vw,94dvh,1050px)}
+#snow-canvas {opacity:.28}
+.event-title {width:100%; height:auto; display:block; filter:drop-shadow(0 .055em .045em #000c)}
+.opening h1 {margin:.16em 0 .15em -.095em; width:5.32em}
+.opening p strong {color:#ffe09b}
+.route {position:relative; isolation:isolate; border:0}
+.route:before {
+  position:absolute; content:""; inset:0 calc(-1 * var(--edge)); z-index:-1;
+  background:linear-gradient(90deg,#ffffff08,#fae0a478 22%,#ffffff20 46%,#dcb66e74 74%,#ffffff08) top/100% 1px no-repeat,
+             radial-gradient(ellipse 62% 55% at 47% 0,#ffffff08,transparent),
+             linear-gradient(#242428 0%,#18191b 4%,#101113 45%,#0c0d0f);
+  box-shadow:0 -12px 50px #0005,inset 0 4px 6px #0005;
+}
+.route-stop .object-art, .sb-art, .stu-box-card.centered .object-art {position:relative}
+.route-stop .object-art:before, .sb-art:before, .stu-box-card.centered .object-art:before {
+  content:""; position:absolute; z-index:-1; inset:85% 0 -8%;
+  background:radial-gradient(ellipse,#000e,transparent 68%); filter:blur(2px);
+}
+.route>.icon {color:#95959b}
+.stu-poster {display:flex; align-items:center; justify-content:space-between; margin:-8px 0 0}
+.stu-poster h1 {width:48%; margin-left:-.8%}
+.stu-box-art {width:44%; margin:-2% 1% -3% 0}
+.stu-pick-btn:not(.selected) {
+  background:linear-gradient(157deg,#27282c,#17181a 80%); box-shadow:var(--edge-light),0 4px 7px #0004;
+}
+.stu-auth-card .stu-lead {margin-top:14px}
+.stu-body .sp-ind,.stu-body .sp-top {color:#b4b5bd}
+.stu-body .stu-pick-btn.selected :is(.sp-ind,.sp-top) {color:#221600}
+
+
+/* A pair of machined recesses with glass faces and a real pull knob. */
+.ticket, .stu-box-card, .work-qr {
+  --case: linear-gradient(132deg,#515256 0%,#d0cfca 4%,#515255 13%,#1b1b1d 34%,#585957 53%,#252527 67%,#626162 88%,#252529 96%);
+  background:
+    linear-gradient(135deg,#ffffff0a 10%,transparent 36%) padding-box,
+    radial-gradient(ellipse 58% 65% at 50% 23%,#44382978,transparent) padding-box,
+    linear-gradient(170deg,#232426,#101113 62%,#151618) padding-box,
+    var(--case) border-box;
+  border:3px solid transparent; box-shadow:inset 0 0 0 3px #070709,inset 0 0 0 4px #ffffff14,
+    inset 0 8px 19px #0009,0 3px 0 #050507,0 5px 0 #202124,0 14px 26px #0009;
+}
+.sb-art {isolation:isolate}
+.draw-pair {gap:1.35vw}
+.draw-pair .ticket {gap:1.5dvh}
+.draw-pair.drawn .sb-art .object-art {margin:0; width:clamp(66px,11.8dvh,147px)}
+.ticket h2, #slot-who, .results h1, .pitch-copy h1, .closing h1 {
+  text-shadow:0 2px 0 #87878a,0 4px 0 #34353a,0 8px 14px #000b;
+}
+.ticket h2 {text-shadow:0 2px 3px #000}
+.drawn .ticket, .stu-box-card:not(.centered) {--case:linear-gradient(133deg,#755322,#f6d78e 8%,#685126 28%,#2e2d2b 42%,#927136 63%,#433827 80%,#f8d98e)}
+.join {
+  background:var(--alloy); border-radius:50%; border:1px solid #ffffff2b;
+  box-shadow:var(--edge-light),0 0 0 4px #09090b,0 1px 0 5px #ffffff10,0 6px 12px #000;
+  color:#eee0b8; text-shadow:0 2px #000; line-height:1; display:grid; place-items:center;
+}
+.draw-frame .lever-knob {
+  background:radial-gradient(ellipse 38% 21% at 32% 22%,#fffde9 5%,#ffffee90 28%,transparent 85%),
+    radial-gradient(circle at 37% 28%,#ffed94,#ffcd22 37%,#b76403 63%,#472204 79%,#ffe393 93%);
+  box-shadow:inset 1px 1px 2px #fff8,0 7px 10px #0009;
+}
+@media(min-width:721px) {
+  .drawing {gap:clamp(16px,3dvh,44px); padding:1dvh 0 2dvh}
+  .join {width:1.4em; height:1.4em; font-size:clamp(25px,2.6vw,54px)}
+}
+
+/* Mechanical clock. Each digit stays tabular as 100:00 rolls over to 99:59. */
+#battle-clock-digits {
+  font-size:min(14.2vw,21.8dvh,268px); line-height:1; display:flex; align-items:center;
+  gap:.045em; margin:.14em 0 .17em; padding:.072em .084em;
+  border-radius:.15em; border:2px solid transparent;
+  background:linear-gradient(158deg,#1e1e21,#09090b 46%,#1b1c1e) padding-box,var(--rim) border-box;
+  box-shadow:inset 0 2px 5px #000b,0 2px 0 #020203,0 5px 0 #1a1b1d,0 14px 26px #000b;
+}
+.leaf {
+  position:relative; display:grid; place-items:center; height:1.01em; width:.755em; border-radius:.083em;
+  font-variant-numeric:tabular-nums; letter-spacing:0; color:#f7f6f4;
+  background:linear-gradient(#44454a,#242529 49.4%,#191a1c 50%,#303135 50.8%,#1c1d21 88%,#242529);
+  box-shadow:inset 0 1px 1px #ffffff50,inset 0 -2px 3px #000b,0 0 0 2px #060608,0 3px 2px #000;
+  text-shadow:0 .012em #c6c6c7,0 .025em #646569,0 .04em .05em #000a;
+}
+.leaf:before {
+  content:""; position:absolute; top:50%; height:max(.014em,1px); width:100%;
+  background:#040407d4; box-shadow:0 1px #ffffff29,0 -1px 2px #0003;
+}
+.leaf:after {
+  content:""; position:absolute; top:46%; height:9%; width:100%; border-radius:1px;
+  background:linear-gradient(#77787e,#17181a 25%,#080809 75%,#535457) left / .034em 100% no-repeat,
+             linear-gradient(#77787e,#17181a 25%,#080809 75%,#535457) right / .034em 100% no-repeat;
+}
+.sprint.urgent .leaf {color:#ffda52; text-shadow:0 .018em #936122,0 .04em .06em #000c}
+.separator {
+  color:transparent; width:.24em; position:relative;
+  background:radial-gradient(circle at 50% 34%,#fff3af,#ffbe18 .051em,transparent .058em),
+             radial-gradient(circle at 50% 66%,#fff3af,#ffbe18 .051em,transparent .058em);
+  filter:drop-shadow(0 0 .04em #ffb30063);
+}
+.progress-track {margin-top:clamp(28px,5.6dvh,90px)}
+.meter {height:8px; background:#303033; box-shadow:inset 0 2px 3px #000c,0 1px #ffffff17}
+#runner-bar-fill {background:linear-gradient(#ffea98,#ffc029 80%); box-shadow:0 0 14px #ffb80d4a}
+
+/* Speaker's timer and QR stand. The canvas keeps its own white quiet zone. */
+.work-qr {border-width:5px; padding:6px; overflow:hidden}
+.work-qr i {display:grid; place-items:center; width:100%; height:100%}
+.work-qr .object-art {width:70%; filter:drop-shadow(0 11px 7px #0009)}
+.work-qr canvas {border-radius:9px; background:white}
+#pitch-timer-row .ring-svg {
+  border-radius:50%; padding:.18em; background:radial-gradient(circle,#171719 58%,#060607 62%,#4b4b4c 65%,#141517 70%);
+  box-shadow:inset 0 1px #ece5cd77,0 4px 8px #000a;
+}
+#pitch-timer-digits {text-shadow:0 .025em #707177,0 .05em .08em #000}
+.time-mode {background:#090a0c; border:1px solid #ffffff19; padding:4px; border-radius:.78em; box-shadow:inset 0 3px 7px #000}
+.time-mode button {padding:.34em .65em; border-radius:.52em}
+.time-mode button[aria-pressed=true] {background:var(--alloy); box-shadow:var(--edge-light),0 4px 6px #0007}
+.time-mode button:hover {color:white; text-decoration:none}
+
+/* Podium. A low, foreshortened top plate catches the highlight and object shadow. */
+@media(min-width:721px) {
+  #podium-stage {gap:1.45vw}
+  .place {position:relative; isolation:isolate}
+  .place .object-art {position:relative; z-index:1; margin-bottom:.9dvh; filter:drop-shadow(2px 7px 5px #000b)}
+  .rank-2 .object-art {transform:translateY(15%)}
+  .rank-3 .object-art {transform:translateY(7%)}
+  .place:before {
+    content:""; position:absolute; z-index:-1; inset:-1dvh -10% 36% -10%;
+    background:radial-gradient(ellipse at center 64%,color-mix(in srgb,var(--metal) 16%,transparent),transparent 66%);
+  }
+  .stand {
+    position:relative; border-radius:5px 5px 9px 9px; border-top:2px solid var(--metal);
+    background:var(--grain),
+      linear-gradient(90deg,#0008,#ffffff0f 1%,transparent 5% 92%,#0003 98%,#ffffff17 99%,#000a),
+      linear-gradient(166deg,color-mix(in srgb,var(--metal) 15%,#252528),#1b1b1d 47%,#101113 93%,#191919);
+    box-shadow:inset 0 1px #ffffff42,inset 0 -2px #000,0 1px #ffffff21,0 14px 25px #0006;
+  }
+  .stand:before {
+    content:""; position:absolute; bottom:100%; left:0; width:100%; height:clamp(18px,3dvh,36px);
+    transform-origin:bottom; transform:perspective(9vw) rotateX(32deg);
+    border-radius:10px 10px 2px 2px; z-index:-1;
+    background:radial-gradient(ellipse 34% 52% at 50% 48%,#000e,#0007 47%,transparent 70%),
+               linear-gradient(95deg,#292927,color-mix(in srgb,var(--metal) 55%,#373739) 27%,#69635a 60%,#343434 95%);
+    box-shadow:inset 0 1px #ffffff50;
+  }
+  .stand:after {
+    content:""; position:absolute; inset:-2px 0 auto; height:2px; border-radius:2px;
+    background:linear-gradient(90deg,#06040388,transparent 10%,#fffceb 23%,transparent 32% 80%,#06040377);
+    box-shadow:0 0 16px color-mix(in srgb,var(--metal) 55%,transparent);
+  }
+  .place.open:before {background:radial-gradient(ellipse at center 68%,color-mix(in srgb,var(--metal) 29%,transparent),transparent 68%)}
+}
+.closing h1 em, .photo-overlay h1 {color:#ffd154; text-shadow:0 .024em #916023,0 .045em #412509,0 .09em .16em #000c}
+.photo-overlay {background:radial-gradient(ellipse at 50% 9%,#222225,transparent 65%),#050506; padding-top:3dvh}
+.photo-overlay h1 {font-size:min(8vw,13dvh)}
+.po-art {bottom:-1dvh; height:54dvh}
+
+
+@media(max-width:1150px) {
+  #btn-student-qr {padding:.4em .48em; gap:.3em}
+  .stage-bar {width:96%}
+  .h-minimap {gap:2.2vw}
+  .gate-card {width:46%}
+  .gate-art {width:53%}
+  #pitch-timer-row {gap:1.1vw}
+}
+@media(max-width:850px) {
+  .stage-bar {width:92%}
+  .gate-overlay {flex-direction:column; justify-content:safe center; padding:20px}
+  .gate-card {order:0; width:min(100%,440px)}
+  .gate-art {width:min(95%,44dvh,470px); margin:0 auto 1dvh}
+  .opening h1 {width:5.1em}
+  .cover-art img {width:55vw; left:73%}
+  .map-node {font-size:clamp(14px,2.6vw,16px)}
+  .h-minimap {gap:0; justify-content:space-between}
+  .time-mode button {padding:.28em .44em}
+  .results h1 .object-art, .sprint h1 .object-art {width:1.15em}
+  #battle-clock-digits {font-size:17vw}
+}
+@media(max-width:720px) {
+  .gate-card {padding:24px}
+  .gate-card>p, .gate-brand {margin-bottom:15px}
+  .gate-footer {margin-top:20px; padding-top:16px}
+  .opening h1 {font-size:10.05vw; width:5.28em; margin:.86em 0 .86em -.1em}
+  .cover-art img {left:77%; top:calc(50% - 42px); width:54vw}
+  .draw-pair {gap:17px}
+  .draw-pair .sb-art .object-art {width:100%; margin:0}
+  .draw-pair .ticket {grid-template-columns:24% minmax(0,1fr); gap:14px}
+  .draw-pair .sb-art {grid-row:1}
+  .draw-pair .join {z-index:1}
+  .draw-hint .object-art {width:2em}
+  #battle-clock-digits {font-size:18.4vw; margin:.36em 0 .42em; border-width:1px}
+  #pitch-timer-row {gap:3vw}
+  .time-mode {font-size:clamp(12px,3.6vw,16px)}
+  #pitch-timer-digits {font-size:clamp(41px,13vw,68px)}
+  .work-qr {border-width:3px; padding:4px}
+  .place {background:var(--grain),linear-gradient(125deg,color-mix(in srgb,var(--metal) 12%,#1a1b1e),#151518 75%); box-shadow:var(--edge-light),0 5px 12px #0005}
+  .stu-poster h1 {width:55%}
+  .stu-me {gap:8px}
+  .stu-mini-logo {width:58px}
+  .stu-clock-chip {padding:6px 8px; font-size:14px}
+  .stu-me-name {font-size:16px}
+  .stu-topbar-inner {gap:6px}
+  .stu-box-art {width:51%; margin:0 -3%}
+  .stu-auth-card .stu-lead {font-size:14px; margin:12px 0 18px}
+  .stu-auth-head {margin-bottom:18px; gap:8px}
+  .stu-box-card.centered {display:grid; grid-template-columns:25% 1fr; text-align:left; gap:4px 12px; padding:18px 14px}
+  .stu-box-card.centered .object-art {grid-row:1/3; width:100%}
+  .stu-box-card .kicker {font-size:13px}
+  .stu-box-card .sbc-title {font-size:17px}
+  .stu-blindbox-hero {padding:18px 12px 24px}
+  .stu-blindbox-hero .btn {white-space:normal; padding-inline:10px}
+  .photo-overlay {padding-top:12dvh}
+  .po-art {bottom:8dvh}
+}
+@media(max-width:430px) {
+  .stu-mini-logo {display:none}
+}
+@media(max-width:370px) {
+  .stage-tools {gap:3px}
+  .gate-brand .edition,.stu-auth-head .edition {font-size:10px}
+  .map-node {font-size:13px}
+  .projection .btn {padding-inline:.74em}
+}

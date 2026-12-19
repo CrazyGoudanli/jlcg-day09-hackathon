@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>学员互动端 · 九炼成钢 DAY 09 平安夜盲盒黑客松</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="student.css" />
+  <link rel="stylesheet" href="finish.css?v=atelier1" />
+  <link rel="stylesheet" href="draw.css?v=goldreel3" />
+  <link rel="stylesheet" href="flow.css?v=stage4" />
+  <link rel="stylesheet" href="studio.css?v=play6" />
+  <link rel="stylesheet" href="studio-camera.css?v=play6"/>
+  <link rel="stylesheet" href="studio-profile.css?v=play6"/>
+  <link rel="stylesheet" href="studio-letter.css?v=play6"/>
+</head>
+<body class="stu-body">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== 视图 1：学员密码登录 ==================== -->
+  <section class="stu-auth-wrap" id="stu-auth-view">
+    <div class="stu-auth-card">
+      <div class="stu-auth-head">
+        <img src="media/qieman-logo.png" alt="且曼学院" class="brand-logo" />
+        <span class="edition"><b>DAY 09</b> <i></i> STUDENT PORTAL</span>
+      </div>
+      <div class="stu-poster">
+        <h1><img class="event-title" src="media/atelier/headline.webp" width="2020" height="906" alt="平安夜盲盒黑客松" /></h1>
+        <img class="stu-box-art" src="media/atelier/nightbox.webp" alt="" />
+      </div>
+      <p class="stu-lead">点选你的名字并输入大屏上的课堂口令，查看抽签结果、提交作品和投票。</p>
+
+      <div class="stu-step-label">01 · 选择你的名字</div>
+      <div class="stu-name-grid" id="stu-login-grid"></div>
+
+      <form id="stu-login-form" class="stu-login-form" autocomplete="off">
+        <div class="stu-step-label">02 · 输入课堂口令</div>
+        <div class="stu-pass-row">
+          <input type="password" inputmode="text" class="text-input stu-pass-input" id="stu-pass-input" placeholder="输入大屏显示的课堂口令" required />
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-stu-login">进入作战台</button>
+        </div>
+        <div class="gate-error" id="stu-login-error"></div>
+      </form>
+
+      <div class="stu-auth-foot">
+        <span class="stu-sync-hint" id="login-sync-hint">正在连接课堂状态…</span>
+        <a href="index.html" class="stu-teacher-link">老师大屏展示端 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 2：学员主工作台 ==================== -->
+  <div class="stu-app" id="stu-app-view" hidden>
+    <header class="stu-topbar">
+      <div class="stu-topbar-inner">
+        <div class="stu-me">
+          <img src="media/qieman-logo.png" alt="且曼" class="stu-mini-logo" />
+          <div>
+            <div class="stu-me-name" id="stu-me-name">NO.01 · 大赞哥</div>
+            <div class="stu-me-sub" id="stu-me-sub">自媒体全能主理人</div>
+          </div>
+        </div>
+        <div class="stu-top-right">
+          <div class="stu-clock-chip" id="stu-clock-chip" title="现场进度与倒计时">
+            <span class="status-dot" id="stu-sync-dot"></span>
+            <span id="stu-clock-text">100:00</span>
+          </div>
+          <button class="btn btn-sm stu-logout-btn" id="btn-stu-logout" title="切换学员">切换</button>
+        </div>
+      </div>
+
+      <nav id="phone-progress" aria-label="比赛进度"></nav>
+      <button type="button" id="flow-strip" aria-haspopup="dialog"></button>
+      <nav class="stu-tabs" aria-label="学员操作导航">
+        <button class="stu-tab active" data-stab="draw"><span data-sicon="draw"></span><span>我的签</span><i class="tab-dot" id="dot-draw"></i></button>
+        <button class="stu-tab" data-stab="submit"><span data-sicon="upload"></span><span>作业提交</span><i class="tab-dot" id="dot-submit"></i></button>
+        <button class="stu-tab" data-stab="vote"><span data-sicon="awards"></span><span>投票排名</span><i class="tab-dot" id="dot-vote"></i></button>
+      </nav>
+    </header>
+
+    <main class="stu-main">
+      <!-- 路演期间顶部自动浮现当前台上选手快捷试玩/投票条 -->
+      <div class="stu-live-stage" id="stu-live-stage" hidden></div>
+
+      <!-- 跨界互换模式下：当你收到了乙方同学为你做的平安夜礼物时浮现 -->
+      <div class="stu-gift-banner" id="stu-gift-banner" hidden></div>
+
+      <!-- TAB 1：我的签 -->
+      <section class="stu-panel active" id="spanel-draw">
+        <button id="stu-demos" type="button">比赛指南 · 试玩三种示例　↗</button>
+        <div id="stu-draw-stage"></div>
+
+        <div id="stu-prompts-wrap" class="stu-prompts-section" hidden>
+          <div class="stu-sec-head">
+            <h2>AI 产研团队指令</h2>
+            <span>已自动填入你的盲盒任务，点一下直接复制</span>
+          </div>
+          <div class="stu-bot-list" id="stu-bot-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2：作业提交 -->
+      <section class="stu-panel" id="spanel-submit">
+        <div class="card stu-submit-card">
+          <div class="stu-submit-head">
+            <div>
+              <div class="kicker">PROJECT SUBMISSION</div>
+              <h2>提交我的参赛作品</h2>
+            </div>
+            <span class="stu-status-pill" id="stu-submit-badge">未提交</span>
+          </div>
+
+          <form id="stu-submit-form" class="stu-form">
+            <label class="field-label">01 · 作品名称 <em style="font-style:normal">*</em>
+              <input type="text" class="text-input" id="inp-work-title" placeholder="例如：《30 秒解压采耳大作战》《老板品牌毒舌把脉机》" maxlength="60" required />
+            </label>
+
+            <div>
+              <div class="field-label" style="margin-bottom:8px;">02 · 作品交付方式（二选一，推荐直接上传单页 HTML 免部署）</div>
+              <div class="stu-mode-tabs">
+                <button type="button" class="stu-mode-tab active" data-utype="url">粘贴公网链接</button>
+                <button type="button" class="stu-mode-tab" data-utype="html">上传单页 HTML（免部署）</button>
+              </div>
+
+              <div id="box-deliver-url" class="deliver-pane">
+                <input type="text" class="text-input" id="inp-work-url" placeholder="https:// 你的作品线上网址（Vercel / GitHub / 任意可访问链接）" />
+              </div>
+
+              <div id="box-deliver-html" class="deliver-pane" hidden>
+                <label class="upload-dropzone" id="html-dropzone">
+                  <input type="file" id="inp-html-file" accept=".html,.htm,text/html" hidden />
+                  <div class="dz-icon" data-sicon="upload"></div>
+                  <div class="dz-title" id="html-file-label">点击选择或拖入 AI 生成的 .html 单文件</div>
+                  <div class="dz-sub">上传后系统自动生成全班手机可扫的在线试玩链接（限 900KB 内）</div>
+                </label>
+                <details class="paste-html-details">
+                  <summary>或者：直接粘贴 HTML 源代码</summary>
+                  <textarea class="text-input stu-textarea" id="inp-work-html-raw" rows="5" placeholder="将 <!DOCTYPE html>... 完整代码粘贴到这里即可自动托管"></textarea>
+                </details>
+              </div>
+            </div>
+
+            <label class="field-label">03 · 一句话亮点 & 平安夜彩蛋提示（选填）
+              <input type="text" class="text-input" id="inp-work-note" placeholder="例如：通关满 80 分掉落赛博平安果与 50 元到店体验券" maxlength="100" />
+            </label>
+
+            <div class="field-label">
+              <div class="handoff-label-row">
+                <span>04 · 附上 HANDOFF.md 平安夜交接文档（选填，加分项）</span>
+                <label class="btn btn-sm handoff-file-btn">
+                  上传 .md 文件
+                  <input type="file" id="inp-handoff-file" accept=".md,.txt,text/markdown,text/plain" hidden />
+                </label>
+              </div>
+              <textarea class="text-input stu-textarea" id="inp-handoff-md" rows="4" placeholder="把「④ 交接运维 Bot」生成的 HANDOFF.md 粘贴在这里，路演时老师和甲方同学可一键查看收礼"></textarea>
+            </div>
+
+            <div class="stu-submit-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-do-submit">保存提交 · 点亮老师大屏</button>
+              <a class="btn btn-lg" id="btn-preview-my-work" href="#" target="_blank" rel="noopener" hidden>预览我的作品 ↗</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3：投票与最终排名 -->
+      <section class="stu-panel" id="spanel-vote">
+        <!-- 开奖领奖台与总榜（老师揭晓后自动展示） -->
+        <div id="stu-leaderboard-box"></div>
+
+        <!-- 心动投票区 -->
+        <div class="stu-vote-bar" id="stu-vote-bar">
+          <div>
+            <div class="vote-bar-title" id="stu-vote-quota">我的心动票：已投 0 / 3 票</div>
+            <div class="vote-bar-sub" id="stu-vote-status">点开同学作品试玩后，把票投给最打动你的作品（不可自投）</div>
+          </div>
+          <span class="stu-status-pill" id="stu-vote-open-pill">投票进行中</span>
+        </div>
+
+        <div class="stu-works-grid" id="stu-works-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 提示词 / HANDOFF 查看弹窗 -->
+  <div class="modal-mask" id="stu-text-modal">
+    <div class="modal-box">
+      <div>
+        <div>
+          <div class="kicker" id="stm-kicker">DETAIL</div>
+          <h3 id="stm-title">详情</h3>
+        </div>
+        <button class="btn btn-sm" id="btn-close-stm">关闭</button>
+      </div>
+      <pre id="stm-body"></pre>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-copy-stm">一键复制内容</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js?v=20261219-pass"></script>
+  <script src="data.js?v=stage4"></script>
+  <script src="art.js?v=atelier1"></script>
+  <script src="sync.js?v=20261219-pass"></script>
+  <script src="draw-reel.js?v=goldreel3"></script>
+  <script src="flow.js?v=stage4"></script>
+  <script src="qr.js"></script>
+  <script src="studio-art.js?v=play6"></script>
+  <script src="studio-camera.js?v=play6"></script>
+  <script src="studio-profile.js?v=play6"></script>
+  <script src="studio-letter.js?v=play6"></script>
+  <script src="studio.js?v=play6"></script>
+  <script src="student.js?v=stage4"></script>
+</body>
+</html>

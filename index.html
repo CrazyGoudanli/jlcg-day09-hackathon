@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>九炼成钢 DAY 09 · 平安夜盲盒黑客松</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="stage.css?v=atelier1" />
+  <link rel="stylesheet" href="finish.css?v=atelier1" />
+  <link rel="stylesheet" href="draw.css?v=goldreel3" />
+  <link rel="stylesheet" href="flow.css?v=stage4" />
+  <link rel="stylesheet" href="studio.css?v=play6" />
+  <link rel="stylesheet" href="studio-camera.css?v=play6"/>
+  <link rel="stylesheet" href="studio-profile.css?v=play6"/>
+  <link rel="stylesheet" href="studio-letter.css?v=play6"/>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="stage-bar">
+      <button class="brand-meta" data-peek="overview" aria-label="查看开场分工">
+        <img src="media/qieman-logo.png" alt="且曼学院" class="brand-logo"/>
+        <span>九炼成钢</span>
+      </button>
+      <nav class="h-minimap" id="h-minimap" aria-label="活动环节"></nav>
+      <div class="stage-tools">
+        <button id="btn-student-qr" title="学员扫码入场 (Q)"><i data-icon="qr"></i>学员扫码</button>
+        <button class="util-btn" id="btn-fullscreen" title="全屏投影 (F)" aria-label="切换全屏"></button>
+        <details class="tool-menu">
+          <summary title="控场工具" aria-label="控场工具">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+            <span class="status-dot" id="sync-status-dot"></span>
+          </summary>
+          <div class="tool-list">
+            <button id="btn-cloud-settings"><i data-icon="cloud"></i>课堂设置 <small id="sync-status-text">本地模式</small></button>
+            <button id="btn-sound"></button>
+            <button id="btn-motion"></button>
+            <button id="btn-lock-teacher"></button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <button id="flow-strip" aria-haspopup="dialog"></button>
+  </header>
+
+  <main class="projection">
+    <section class="view-panel active" id="panel-overview">
+      <div class="opening">
+        <div class="cover-art" aria-hidden="true">
+          <canvas id="snow-canvas"></canvas>
+          <img src="media/atelier/nightbox.webp" alt="" fetchpriority="high"/>
+        </div>
+        <div class="opening-copy">
+          <div class="stamp"><b>DAY 09</b><span>12 月 24 日　14:00 – 18:00</span></div>
+          <h1><img class="event-title" src="media/atelier/headline.webp" width="2020" height="906" alt="平安夜盲盒黑客松" /></h1>
+          <p>用 <strong>100 分钟</strong>，做一个扫码就能玩的网页。</p>
+          <div class="actions">
+            <button class="btn btn-primary" data-jump="draw">开始抽签 <i data-icon="arrow"></i></button>
+            <button class="text-link" data-sheet="guide" id="open-guide">比赛指南 <i data-icon="down"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="route" id="formula-visual" aria-label="比赛任务"></div>
+    </section>
+
+    <section class="view-panel" id="panel-draw">
+      <header class="scene-head">
+        <div class="stamp"><b>全班跨界抽签</b><span>14:05 – 14:15</span></div>
+        <div class="deal-status" id="draw-progress-text" role="status"></div>
+      </header>
+      <div class="deal-stage">
+        <div class="deal-wall" id="deal-wall" aria-label="全班跨界抽签结果"></div>
+        <p id="draw-hint" aria-live="polite"></p>
+      </div>
+      <footer class="scene-foot">
+        <div class="actions">
+          <button class="text-link" data-sheet="draw-options"><i data-icon="plan"></i>抽签设置</button>
+          <button class="text-link" data-sheet="drawer-draw-table" id="show-draws">全班结果</button>
+          <button class="text-link" id="btn-toggle-draw-open" hidden></button>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-draw-all">全班开抽</button>
+          <button class="btn btn-primary" id="to-battle" data-jump="battle" hidden>开始创作 <i data-icon="arrow"></i></button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="view-panel" id="panel-battle">
+      <header class="scene-head">
+        <div class="stamp"><b>创作总倒计时</b><span>共 100 分钟</span></div>
+        <button class="text-link" data-sheet="submissions"><span class="object-art art-hardware tile-3" aria-hidden="true"></span><span id="submit-count-tag"></span><i data-icon="down"></i></button>
+      </header>
+      <div class="sprint" id="battle-clock-box">
+        <h1><span class="object-art art-hardware tile-2" aria-hidden="true"></span><span id="battle-phase-badge"></span></h1>
+        <div id="battle-clock-digits" role="timer">100:00</div>
+        <p id="battle-phase-alert"></p>
+        <div class="progress-track">
+          <div class="meter"><div id="runner-bar-fill"></div></div>
+          <div id="battle-phase-cards"></div>
+        </div>
+      </div>
+      <footer class="scene-foot">
+        <div class="actions">
+          <button class="text-link" data-sheet="bots"><i data-icon="motion"></i>AI 提示词</button>
+          <button class="text-link" data-sheet="clock-options"><i data-icon="battle"></i>计时设置</button>
+        </div>
+        <div class="actions">
+          <button class="text-link" id="to-break" data-jump="break">锁卷并茶歇</button>
+          <button class="btn btn-primary" id="btn-battle-toggle">开始倒计时</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="view-panel" id="panel-break">
+      <header class="scene-head">
+        <div class="stamp"><b>茶歇检查</b><span>15 分钟</span></div>
+        <button class="text-link" data-sheet="pitch-order">出场顺序 <i data-icon="down"></i></button>
+      </header>
+      <div class="interlude">
+        <div class="tea-lead">
+          <div id="tea-clock" role="timer">15:00</div>
+          <h2 id="tea-title">请休息，稍后路演</h2>
+          <p id="tea-line"></p>
+          <button class="btn" id="tea-pause">暂停计时</button>
+        </div>
+        <section>
+          <h2 id="tea-submitted"></h2>
+          <p>助教逐一打开作品，确认手机能玩到结果页。</p>
+          <div id="tea-works"></div>
+        </section>
+      </div>
+      <footer class="scene-foot">
+        <button class="text-link" data-sheet="submissions" id="tea-edit">交卷进度</button>
+        <button class="btn btn-primary" data-jump="pitch">进入路演，开放投票 <i data-icon="arrow"></i></button>
+      </footer>
+    </section>
+
+    <section class="view-panel" id="panel-pitch">
+      <header class="scene-head">
+        <div class="stamp"><b>快闪路演</b><span id="pitch-meta-line"></span></div>
+        <button class="text-link" data-sheet="pitch-order"><i data-icon="users"></i><span id="up-next">出场顺序</span><i data-icon="down"></i></button>
+      </header>
+      <div class="pitch-scene">
+        <div class="pitch-copy">
+          <h1 id="pitch-speaker-name"></h1>
+          <p id="pitch-work-title"></p>
+          <div id="pitch-timer-row">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-bg" cx="50" cy="50" r="42"/>
+              <circle class="ring-fg" id="pitch-ring-fg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="0"/>
+            </svg>
+            <div id="pitch-timer-digits" role="timer">03:00</div>
+            <div class="time-mode">
+              <button id="btn-pitch-3m" title="重置为 3 分钟路演">路演 3 分钟</button>
+              <button id="btn-pitch-1m" title="重置为 1 分钟点评">点评 1 分钟</button>
+              <button id="btn-pitch-vote" title="重置为 1 分钟投票换场">换场 1 分钟</button>
+            </div>
+          </div>
+          <p id="pitch-timer-label"></p>
+        </div>
+        <div class="play-area">
+          <button class="work-qr" data-sheet="pitch-info" title="查看作品详情或修改链接" aria-label="查看作品详情或修改链接">
+            <canvas id="pitch-qr-canvas" width="360" height="360" hidden></canvas>
+            <i><span class="object-art art-hardware tile-0" aria-hidden="true"></span></i>
+          </button>
+          <div id="pitch-qr-caption"></div>
+          <button class="text-link" id="btn-open-url" hidden>打开作品 ↗</button>
+          <button class="text-link" id="add-pitch-url" data-sheet="pitch-info">添加链接 <i data-icon="link"></i></button>
+        </div>
+      </div>
+      <footer class="scene-foot">
+        <div class="actions">
+          <button class="text-link" data-sheet="pitch-info"><i data-icon="file"></i>作品详情</button>
+          <span id="pitch-live-votes"></span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-pitch-start">开始计时</button>
+          <button class="btn" id="btn-pitch-next">下一位 <i data-icon="arrow"></i></button>
+          <button class="btn" id="to-awards" data-jump="awards" hidden>锁票并颁奖 <i data-icon="arrow"></i></button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="view-panel" id="panel-awards">
+      <header class="scene-head">
+        <div class="stamp"><b>揭晓名次</b><span>17:20 – 17:50</span></div>
+        <div class="actions">
+          <span id="awards-vote-summary"></span>
+          <button class="text-link" id="btn-toggle-vote-open"></button>
+        </div>
+      </header>
+      <div class="results">
+        <h1><span class="object-art art-hardware tile-1" aria-hidden="true"></span>荣耀领奖台</h1>
+        <p>导师评分 50%　＋　学员投票 50%</p>
+        <div class="podium-arena" id="podium-stage"></div>
+      </div>
+      <footer class="scene-foot">
+        <div class="actions">
+          <button class="text-link" data-sheet="rules"><i data-icon="medal"></i>评分与单项奖</button>
+          <button class="text-link" data-sheet="drawer-score-table" id="btn-score-entry"><i data-icon="file"></i>录分与导出</button>
+        </div>
+        <div class="actions">
+          <button class="text-link" id="btn-hide-podium" hidden>隐藏结果</button>
+          <button class="btn btn-primary" id="btn-reveal-3" hidden>揭晓季军 <i data-icon="arrow"></i></button>
+          <button class="btn btn-primary" id="btn-reveal-2" hidden>揭晓亚军 <i data-icon="arrow"></i></button>
+          <button class="btn btn-primary" id="btn-reveal-1" title="揭晓冠军并向学员公布总排名" hidden>揭晓冠军 <i data-icon="arrow"></i></button>
+          <button class="btn btn-primary" id="to-finale" data-jump="finale" hidden>进入结业 <i data-icon="arrow"></i></button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="view-panel" id="panel-finale">
+      <div class="closing">
+        <div>
+          <div class="stamp"><b>DAY 09</b><span>结业 · 12 月 24 日</span></div>
+          <h1><em>21 天</em>线上陪跑</h1>
+          <div id="followup-grid"></div>
+        </div>
+        <img src="media/atelier/champion.webp" alt=""/>
+      </div>
+      <footer class="scene-foot">
+        <button class="text-link" data-sheet="tonight"><i data-icon="gift"></i>今晚的三件事 <i data-icon="down"></i></button>
+        <button class="btn btn-primary" id="btn-open-photo-mode"><i data-icon="camera"></i>合影模式</button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="guide" class="sheet wide" aria-labelledby="guide-heading">
+    <div class="sheet-top">
+      <h2 id="guide-heading">比赛指南</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="segment" id="guide-nav">
+      <button data-guide="formats">玩法示例</button>
+      <button data-guide="timeline">赛程</button>
+      <button data-guide="prizes">奖品</button>
+    </div>
+    <div class="agenda" id="overview-timeline"></div>
+    <div id="overview-formats" hidden></div>
+    <div class="grid-3" id="overview-prizes" hidden></div>
+  </dialog>
+
+  <dialog id="draw-options" class="sheet" aria-labelledby="draw-options-heading">
+    <div class="sheet-top">
+      <h2 id="draw-options-heading">抽签设置</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <p class="sheet-note">首轮每人抽到一位不同的同学。重抽只换自己的服务对象、玩法和彩蛋，不影响其他人的签。重抽后，可能有多人服务同一位同学。</p>
+    <div class="sheet-row">
+      <button class="btn" id="btn-edit-cards">编辑题库</button>
+      <button class="btn" id="btn-reset-draw">重置全班抽签</button>
+    </div>
+  </dialog>
+
+  <dialog id="task" class="sheet" aria-labelledby="task-heading">
+    <div class="sheet-top">
+      <h2 id="task-heading">我的赛题</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <p id="task-attempt" class="sheet-note"></p>
+    <h3 id="task-problem"></h3>
+    <p id="slot-problem-brief"></p>
+    <h3 id="task-format"></h3>
+    <p id="slot-format-desc"></p>
+    <h3>平安夜彩蛋</h3>
+    <p id="task-eve"></p>
+  </dialog>
+
+  <dialog id="drawer-draw-table" class="sheet wide" aria-labelledby="drawer-draw-table-heading">
+    <div class="sheet-top">
+      <h2 id="drawer-draw-table-heading">全班抽签结果</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-sm" id="btn-copy-draw-summary"><i data-icon="copy"></i>复制结果</button>
+      <button class="btn btn-sm" id="btn-export-draw-csv"><i data-icon="download"></i>导出 CSV</button>
+    </div>
+    <div class="scroll-table"><table class="data-table">
+            <thead>
+              <tr>
+                <th>姓名</th>
+                <th>为谁做</th>
+                <th>生意难题</th>
+                <th>互动玩法</th>
+                <th>平安夜彩蛋</th>
+                <th>已重抽</th>
+              </tr>
+            </thead>
+            <tbody id="draw-table-body"></tbody>
+          </table></div>
+  </dialog>
+
+  <dialog id="clock-options" class="sheet" aria-labelledby="clock-options-heading">
+    <div class="sheet-top">
+      <h2 id="clock-options-heading">调整倒计时</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn" id="btn-battle-minus5">减 5 分钟</button>
+      <button class="btn" id="btn-battle-plus5">加 5 分钟</button>
+      <button class="btn" id="btn-battle-whistle"><i data-icon="sound"></i>吹哨提醒</button>
+    </div>
+    <h3>暂停并重置到</h3>
+    <div class="btn-group">
+      <button class="btn" data-preset-min="100">开始定需求 · 剩 100 分钟</button>
+      <button class="btn" data-preset-min="80">开始做网页 · 剩 80 分钟</button>
+      <button class="btn" data-preset-min="20">开始互测 · 剩 20 分钟</button>
+    </div>
+  </dialog>
+
+  <dialog id="bots" class="sheet wide" aria-labelledby="bots-heading">
+    <div class="sheet-top">
+      <h2 id="bots-heading">AI 提示词</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="bot-pipeline" id="battle-bots"></div>
+  </dialog>
+
+  <dialog id="submissions" class="sheet wide" aria-labelledby="submissions-heading">
+    <div class="sheet-top">
+      <h2 id="submissions-heading">交卷进度</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="sheet-row">
+      <p class="sheet-note">点击姓名标记交卷或查看作品，按住 Shift 点击可改回未交。</p>
+      <button class="btn btn-sm" id="btn-toggle-submit-open"></button>
+    </div>
+    <div class="submit-wall" id="submit-wall"></div>
+  </dialog>
+
+  <dialog id="pitch-order" class="sheet" aria-labelledby="pitch-order-heading">
+    <div class="sheet-top">
+      <h2 id="pitch-order-heading">出场顺序</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="queue-list" id="pitch-queue"></div>
+    <div class="sheet-row">
+      <button class="btn" id="btn-shuffle-pitch"><i data-icon="shuffle"></i>随机排序</button>
+      <button class="btn" data-jump="awards">前往颁奖 <i data-icon="arrow"></i></button>
+    </div>
+  </dialog>
+
+  <dialog id="pitch-info" class="sheet" aria-labelledby="pitch-info-heading">
+    <div class="sheet-top">
+      <h2 id="pitch-info-heading">作品详情</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <h3 id="pitch-task-title"></h3>
+    <p id="pitch-task-sub"></p>
+    <p id="pitch-client-line"></p>
+    <div class="url-input-row">
+      <input type="url" class="text-input" id="pitch-url-input" aria-label="作品链接" placeholder="粘贴作品链接"/>
+      <button class="btn btn-primary" id="btn-save-url">保存并生成二维码</button>
+    </div>
+    <button class="btn" id="btn-view-handoff" hidden><i data-icon="file"></i>查看交接文档</button>
+  </dialog>
+
+  <dialog id="rules" class="sheet wide" aria-labelledby="rules-heading">
+    <div class="sheet-top">
+      <h2 id="rules-heading">评分与单项奖</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <p id="vote-rule"></p>
+    <div class="grid-3" id="judge-dimensions"></div>
+    <h3>单项奖与前三名不重复</h3>
+    <div class="kt-grid" id="special-awards"></div>
+  </dialog>
+
+  <dialog id="drawer-score-table" class="sheet wide" aria-labelledby="drawer-score-table-heading">
+    <div class="sheet-top">
+      <h2 id="drawer-score-table-heading">录分与导出</h2>
+      <button class="close-sheet" data-close id="btn-back-to-stage" aria-label="关闭">×</button>
+    </div>
+    <div class="btn-group">
+          <button class="btn btn-sm" id="btn-demo-scores">填入演示分数</button>
+          <button class="btn btn-primary btn-sm" id="btn-export-scores"><i data-icon="download"></i>导出成绩 CSV</button>
+          <button class="btn btn-sm" id="btn-clear-scores">清空分数和选票</button>
+    </div>
+    <div class="scroll-table"><table class="data-table">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>选手</th>
+                <th>盲盒作品</th>
+                <th>导师分 (0–100)</th>
+                <th>学员实时票</th>
+                <th>票数微调/覆盖</th>
+                <th>观众折算</th>
+                <th>最终总分</th>
+              </tr>
+            </thead>
+            <tbody id="score-table-body"></tbody>
+          </table></div>
+  </dialog>
+
+  <dialog id="tonight" class="sheet" aria-labelledby="tonight-heading">
+    <div class="sheet-top">
+      <h2 id="tonight-heading">今晚的三件事</h2>
+      <button class="close-sheet" data-close aria-label="关闭">×</button>
+    </div>
+    <h3>01　邀请朋友试玩</h3><p>把作品二维码发到朋友圈，听听大家的意见。</p>
+    <h3>02　把作品交给出题人</h3><p>一起发去作品和 HANDOFF.md，方便下次接着做。</p>
+    <h3>03　给自己定个目标</h3><p>在陪跑群说说，2027 年你最想用 AI 解决哪件事？</p>
+  </dialog>
+  <div class="photo-overlay" id="photo-overlay">
+    <img src="media/qieman-logo.png" alt="且曼学院" class="po-logo" />
+    <img src="media/atelier/champion.webp" class="po-art" alt=""/><div class="po-kicker">2026.12.24 · HANGZHOU · CHRISTMAS EVE</div>
+    <h1>九炼成钢 AI 共学营</h1>
+    <p>DAY 09 平安夜盲盒黑客松 · 圆满结业</p>
+    <button class="btn btn-sm po-exit" id="btn-close-photo-mode">退出合影模式 (ESC)</button>
+  </div>
+
+  <dialog class="sheet" id="modal-prompt-view">
+      <div>
+        <div>
+          <div class="kicker" id="mp-kicker">BOT PROMPT</div>
+          <h3 id="mp-title">提示词全文</h3>
+        </div>
+        <button class="btn btn-sm" id="btn-close-prompt-modal">关闭</button>
+      </div>
+      <pre id="mp-body"></pre>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-copy-modal-prompt">一键复制指令</button>
+      </div>
+  </dialog>
+
+  <dialog class="sheet" id="modal-edit-cards">
+      <div>
+        <div>
+          <div class="kicker">全班跨界抽签</div>
+          <h3>编辑题库</h3>
+        </div>
+        <button class="btn btn-sm" id="btn-close-modal">关闭</button>
+      </div>
+      <div id="edit-cards-list"></div>
+      <div class="btn-group">
+        <button class="btn btn-sm" id="btn-restore-default-cards">恢复默认题库</button>
+        <button class="btn btn-primary btn-sm" id="btn-save-cards">保存修改</button>
+      </div>
+  </dialog>
+
+  <div class="gate-overlay" id="teacher-gate">
+    <img class="gate-art" src="media/atelier/nightbox.webp" alt="" />
+    <div class="gate-card">
+      <div class="gate-brand">
+        <img src="media/qieman-logo.png" alt="且曼学院" class="brand-logo" />
+        <span class="edition"><b>DAY 09</b> <i></i> TEACHER STAGE</span>
+      </div>
+      <h2>老师控场</h2>
+      <p>平安夜盲盒黑客松</p>
+      <form id="teacher-gate-form" class="gate-form" autocomplete="off">
+        <input type="password" aria-label="老师控场口令" class="text-input gate-input" id="teacher-pass-input" placeholder="请输入老师控场口令" required />
+        <button type="submit" class="btn btn-primary btn-lg">进入大屏 <i data-icon="arrow"></i></button>
+      </form>
+      <div class="gate-error" id="teacher-gate-error"></div>
+      <div class="gate-footer">
+        <a href="student.html" class="gate-student-link">我是学员 →</a>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="sheet qr-modal-box" id="modal-student-qr">
+      <div>
+        <div>
+          <div class="kicker">九炼成钢 · DAY 09</div>
+          <h3>扫码入场</h3>
+        </div>
+        <button class="btn btn-sm" id="btn-close-qr-modal">关闭</button>
+      </div>
+      <div class="qr-modal-grid">
+        <div class="qr-big-frame">
+          <canvas id="student-portal-qr" width="280" height="280"></canvas>
+        </div>
+        <div class="qr-modal-info">
+          <div class="pass-display">
+            <span>课堂口令</span>
+            <strong id="qr-modal-passcode">qieman1224</strong>
+          </div>
+          <p class="qr-steps-text">选自己的名字，输入上方口令。</p>
+          <div class="live-stats-strip" id="qr-modal-live-stats">已抽卡 0/14 · 已交卷 0/14 · 已投票 0 人</div>
+          <div class="url-copy-bar">
+            <input type="text" class="text-input" id="student-portal-url-input" readonly />
+            <button class="btn btn-primary btn-sm" id="btn-copy-portal-url"><i data-icon="copy"></i>复制链接</button>
+            <a class="btn btn-sm" id="btn-open-portal-tab" href="student.html" target="_blank" rel="noopener">打开 ↗</a>
+          </div>
+        </div>
+      </div>
+  </dialog>
+
+  <dialog class="sheet" id="modal-cloud-settings">
+      <div>
+        <div>
+          <div class="kicker">九炼成钢 · DAY 09</div>
+          <h3>课堂设置</h3>
+        </div>
+        <button class="btn btn-sm" id="btn-close-cloud-modal">关闭</button>
+      </div>
+      <div class="settings-grid">
+        <div class="card" style="padding:18px;">
+          <div class="kicker">课堂口令与投票</div>
+          <div class="form-row-2" style="margin-top:12px;">
+            <label class="field-label">学员入场口令
+              <input type="text" class="text-input" id="set-student-pass" placeholder="如 qieman1224" />
+            </label>
+            <label class="field-label">每人可投心动票数
+              <input type="number" min="1" max="13" class="text-input" id="set-max-votes" value="3" />
+            </label>
+          </div>
+          <div class="toggle-strip" style="margin-top:14px;">
+            <label class="chk-pill"><input type="checkbox" id="chk-draw-open" /> 允许学员重抽</label>
+            <label class="chk-pill"><input type="checkbox" id="chk-submit-open" /> 允许学员交作业</label>
+            <label class="chk-pill"><input type="checkbox" id="chk-vote-open" /> 允许学员投票</label>
+            <label class="chk-pill"><input type="checkbox" id="chk-reveal-all" /> 向学员端公开完整总排名</label>
+          </div>
+          <div class="btn-group" style="justify-content:flex-start;margin-top:14px;">
+            <button class="btn btn-primary btn-sm" id="btn-save-room-settings">保存课堂参数</button>
+          </div>
+        </div>
+
+        <details class="card" style="padding:18px;">
+          <summary>云端连接设置 <i data-icon="down"></i></summary>
+          <p style="font-size:14px;color:var(--ink-2);margin:8px 0 12px;">填入免费 Supabase 项目的 URL 与 Anon Key（建议同步写入 <code>config.js</code> 后推送到 GitHub，全班手机扫码自动联机）。</p>
+          <div class="field-stack">
+            <label class="field-label">房间号（Room ID）
+              <input type="text" class="text-input" id="set-room-id" placeholder="day09-2026" />
+            </label>
+            <label class="field-label">Supabase Project URL
+              <input type="url" class="text-input" id="set-sb-url" placeholder="https://xxxx.supabase.co" />
+            </label>
+            <label class="field-label">Supabase Anon Public Key
+              <input type="text" class="text-input" id="set-sb-key" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+            </label>
+          </div>
+          <div id="cloud-diag-msg" style="font-size:14px;margin-top:10px;color:var(--gold);"></div>
+          <div class="btn-group" style="justify-content:space-between;margin-top:14px;">
+            <div class="btn-group" style="margin:0;">
+              <button class="btn btn-sm" id="btn-copy-config-js"><i data-icon="copy"></i>生成 config.js 代码</button>
+              <a class="btn btn-sm" href="supabase-init.sql" target="_blank" rel="noopener">查看初始化 SQL ↗</a>
+            </div>
+            <div class="btn-group" style="margin:0;">
+              <button class="btn btn-sm" id="btn-disconnect-cloud">切回本地模式</button>
+              <button class="btn btn-primary btn-sm" id="btn-connect-cloud">保存并连接云端</button>
+            </div>
+          </div>
+        </details>
+      </div>
+  </dialog>
+
+  <div class="toast" role="status" id="toast"></div>
+
+  <script src="config.js?v=20261219-pass"></script>
+  <script src="data.js?v=stage4"></script>
+  <script src="art.js?v=atelier1"></script>
+  <script src="qr.js"></script>
+  <script src="sync.js?v=20261219-pass"></script>
+  <script src="draw-reel.js?v=goldreel3"></script>
+  <script src="flow.js?v=stage4"></script>
+  <script src="studio-art.js?v=play6"></script>
+  <script src="studio-camera.js?v=play6"></script>
+  <script src="studio-profile.js?v=play6"></script>
+  <script src="studio-letter.js?v=play6"></script>
+  <script src="studio.js?v=play6"></script>
+  <script src="app.js?v=20261219-pass"></script>
+</body>
+</html>

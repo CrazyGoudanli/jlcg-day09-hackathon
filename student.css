@@ -1,0 +1,154 @@
+/* 九炼成钢 Day 09 · 学员互动端专属样式（与大屏同源黑黄金属立体视觉，针对手机竖屏与笔记本自适应精调） */
+.stu-body{min-height:100dvh;background:radial-gradient(ellipse 80% 42% at 50% -6%,#ffde0014,transparent 70%),var(--bg)}
+.stu-auth-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vw,44px)}
+.stu-auth-card{width:min(880px,100%);padding:clamp(22px,3.2vw,44px);background:linear-gradient(150deg,#1a1a1e,#0f0f12 72%);border:1px solid #ffffff24;border-radius:24px;box-shadow:0 28px 80px #000a}
+.stu-auth-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.stu-auth-card h1{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.02em}
+.stu-lead{color:var(--ink-2);font-size:clamp(15px,1.2vw,18px);margin:8px 0 24px}
+.stu-step-label{font:700 14px var(--font-mono);color:var(--gold);letter-spacing:.08em;margin-bottom:12px}
+.stu-name-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:24px}
+.stu-pick-btn{position:relative;text-align:left;padding:12px 14px;border-radius:13px;background:#121215;border:1px solid var(--line)}
+.stu-pick-btn:hover{border-color:#ffffff66;background:#1c1c21}
+.stu-pick-btn .sp-top{display:flex;justify-content:space-between;align-items:center;font:12px var(--font-mono);color:var(--ink-3)}
+.stu-pick-btn .sp-name{font:700 19px/1.3 var(--font-title);margin:4px 0 2px;color:var(--paper)}
+.stu-pick-btn .sp-ind{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stu-pick-btn.has-progress .sp-top span:last-child{color:var(--gold)}
+.stu-pick-btn.selected{background:var(--gold);border-color:var(--gold);color:#09090a;box-shadow:0 8px 26px #ffde0026}
+.stu-pick-btn.selected :is(.sp-top,.sp-name,.sp-ind,.sp-top span:last-child){color:#0b0a04}
+.stu-login-form{padding-top:4px}
+.stu-pass-row{display:flex;gap:12px}
+.stu-pass-input{flex:1;font-size:18px;padding:14px 16px;border-radius:12px}
+.stu-pass-input:focus{border-color:var(--gold)}
+.stu-auth-foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.stu-sync-hint{color:var(--ink-3)}
+.stu-teacher-link{color:var(--ink-2);text-decoration:none}
+.stu-teacher-link:hover{color:var(--gold)}
+
+/* 主工作台顶栏与导航 */
+.stu-topbar{position:sticky;top:0;z-index:8;background:#0a0a0cf2;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.stu-topbar-inner,.stu-tabs,.stu-main{width:min(94%,1040px);margin-inline:auto}
+.stu-topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 8px}
+.stu-me{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.stu-me>div{min-width:0}
+.stu-mini-logo{width:76px;flex:none}
+.stu-me-name{font:700 clamp(17px,2vw,22px)/1.2 var(--font-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stu-me-sub{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stu-top-right{display:flex;align-items:center;gap:8px;flex:none}
+.stu-clock-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:#17171b;border:1px solid var(--line);font:700 15px var(--font-mono);font-variant-numeric:tabular-nums}
+.stu-clock-chip.urgent{background:var(--gold);color:#09090a;border-color:var(--gold)}
+.stu-logout-btn{min-height:34px;padding:6px 12px;font-size:13px}
+
+.stu-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 0 0}
+.stu-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px 13px;font-size:clamp(15px,1.3vw,18px);font-weight:600;color:var(--ink-2);border-radius:10px 10px 0 0}
+.stu-tab:hover{color:white}
+.stu-tab.active{color:var(--gold);font-weight:700}
+.stu-tab.active:after{content:"";position:absolute;inset:auto 12% -1px;height:3px;border-radius:3px;background:var(--gold);box-shadow:0 -2px 14px #ffde0059}
+.tab-dot{width:7px;height:7px;border-radius:50%;background:#2fd67a;display:none}
+.tab-dot.done{display:inline-block}
+
+.stu-main{padding:20px 0 64px;display:grid;gap:18px}
+.stu-panel{display:none}
+.stu-panel.active{display:grid;gap:20px;animation:arrive .25s ease-out}
+
+/* 台上实时路演横幅 & 收到的平安夜礼物卡 */
+.stu-live-stage{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:15px 18px;border-radius:16px;background:radial-gradient(ellipse at left,#ffde0024,transparent 70%),#161510;border:1px solid #ffde0075}
+.stu-live-stage[hidden],.stu-gift-banner[hidden]{display:none}
+.sls-info{min-width:200px;flex:1}
+.sls-tag{font:700 12px var(--font-mono);color:var(--gold);letter-spacing:.08em}
+.sls-title{font:700 19px/1.35 var(--font-title);margin-top:3px}
+.stu-gift-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:linear-gradient(125deg,#271f08,#141417 70%);border:1px solid #ffde0066}
+
+/* TAB 1：抽卡选题舞台 */
+.stu-blindbox-hero{padding:clamp(22px,3vw,36px);border-radius:22px;background:radial-gradient(ellipse at 50% 25%,#ffde001a,transparent 65%),linear-gradient(145deg,#212125,#111114);border:1px solid #e2c75959;text-align:center;display:grid;gap:18px}
+.stu-box-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.stu-box-card{padding:20px;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#ffde0012,transparent 72%),#0a0a0d;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.stu-box-card.centered{align-items:center;text-align:center;padding:26px 16px}
+.stu-box-card .object-art{width:96px}
+.stu-box-head{display:flex;align-items:center;gap:14px}
+.stu-box-head .object-art{width:66px;flex:none}
+.sbc-title{font:700 clamp(20px,2vw,26px)/1.3 var(--font-title)}
+.sbc-owner{color:var(--gold);font-weight:700;font-size:15px}
+.sbc-desc{color:var(--ink-2);font-size:15px;line-height:1.6}
+.sbc-hook{margin-top:auto;padding:10px 13px;border-radius:10px;background:#ffffff08;font-size:14px;color:#e6e6eb}
+.sbc-hook strong{color:var(--gold)}
+.stu-rolling .object-art{animation:roll .16s infinite}
+
+#btn-stu-pull-box{width:100%;max-width:360px;margin:0 auto}
+.stu-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stu-sec-head h2{font-size:clamp(22px,2.1vw,28px)}
+.stu-sec-head span{font-size:14px;color:var(--ink-3)}
+.stu-bot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stu-bot-item{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sbi-top{display:flex;align-items:center;gap:10px;color:var(--gold);font:700 13px var(--font-mono)}
+.sbi-top .icon{width:22px;height:22px}
+.stu-bot-item h4{font-size:18px;margin:0;flex:1}
+
+/* TAB 2：作业提交表单 */
+.stu-submit-card{padding:clamp(20px,2.6vw,34px)}
+.stu-submit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stu-submit-head h2{font-size:clamp(24px,2.4vw,32px);margin-top:4px}
+.stu-status-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;font:700 13px var(--font-mono);background:#ffffff12;color:var(--ink-2)}
+.stu-status-pill.ok{background:#2fd67a22;color:#4ef095;border:1px solid #2fd67a66}
+.stu-status-pill.gold{background:#ffde0020;color:var(--gold);border:1px solid #ffde0066}
+.stu-form{display:grid;gap:18px}
+.stu-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:12px;background:#0b0b0e;border:1px solid var(--line);margin-bottom:12px}
+.stu-mode-tab{padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.stu-mode-tab.active{background:var(--gold);color:#09090a}
+.deliver-pane[hidden]{display:none}
+.upload-dropzone{display:grid;place-items:center;text-align:center;gap:6px;padding:24px 16px;border-radius:14px;border:1.5px dashed #ffde0066;background:#0a0a0d;cursor:pointer;transition:.18s}
+.upload-dropzone:hover,.upload-dropzone.dragover{background:#ffde0012;border-color:var(--gold)}
+.upload-dropzone.loaded{border-style:solid;border-color:#2fd67a99;background:#2fd67a10}
+.dz-icon{color:var(--gold)}
+.dz-icon .icon{width:32px;height:32px}
+.dz-title{font-weight:700;font-size:16px;color:var(--paper)}
+.dz-sub{font-size:13px;color:var(--ink-3)}
+.paste-html-details{margin-top:10px;border-top:0;padding-top:4px;font-size:14px;color:var(--ink-2)}
+.stu-textarea{width:100%;resize:vertical;font:14px/1.6 var(--font-mono);color:var(--paper);margin-top:8px}
+.handoff-label-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.handoff-file-btn{min-height:34px;padding:5px 12px;font-size:13px}
+.stu-submit-actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:4px}
+.stu-submit-actions .btn-primary{flex:1;min-width:210px}
+
+/* TAB 3：投票与最终排行榜 */
+.stu-vote-bar{position:sticky;top:112px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 18px;border-radius:16px;background:#151519f2;backdrop-filter:blur(12px);border:1px solid #ffffff2b}
+.vote-bar-title{font:700 18px var(--font-title);color:var(--gold)}
+.vote-bar-sub{font-size:13px;color:var(--ink-2);margin-top:2px}
+.stu-works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.work-vote-card{padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:border-color .18s}
+.work-vote-card.pitching{border-color:var(--gold);box-shadow:0 0 0 1px #ffde0055,0 12px 34px #ffde0014}
+.work-vote-card.voted{border-color:#ffde0099;background:radial-gradient(ellipse at top right,#ffde0016,transparent 65%),var(--panel)}
+.wvc-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wvc-who{font:700 19px var(--font-title)}
+.wvc-tag{font:700 12px var(--font-mono);padding:3px 8px;border-radius:6px;background:#ffffff12;color:var(--ink-2)}
+.wvc-tag.live{background:var(--gold);color:#09090a}
+.wvc-title{font:700 17px/1.35 var(--font-title);color:var(--paper)}
+.wvc-meta{font-size:13px;color:var(--ink-3);flex:1}
+.wvc-actions{display:flex;gap:8px;margin-top:4px}
+.wvc-actions .btn{flex:1;min-height:42px;font-size:14px;padding:8px 10px}
+.btn-vote.voted{background:var(--gold);border-color:var(--gold);color:#09090a}
+
+/* 学员端开奖榜 */
+.stu-suspense-card{padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#19191d,#111114);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.stu-podium-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.spm-item{padding:18px 14px;border-radius:16px;background:linear-gradient(180deg,#232328,#131316);border:1px solid var(--line);text-align:center}
+.spm-item.rank-1{background:linear-gradient(135deg,#fff09e,var(--gold),#f7b500);color:#111;border-color:var(--gold)}
+.spm-item .object-art{width:76px;margin:8px auto}
+.spm-rank{font:700 12px var(--font-mono);opacity:.85}
+.spm-name{font:700 21px/1.3 var(--font-title);margin:4px 0}
+.spm-prize{font-size:13px;opacity:.85}
+.stu-rank-list{display:grid;gap:8px}
+.stu-rank-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#121216;border:1px solid var(--line)}
+.stu-rank-row.me{border-color:var(--gold);background:#ffde0012}
+.srr-no{font:700 16px var(--font-mono);color:var(--gold)}
+.srr-score{font:700 17px var(--font-mono);color:var(--gold);text-align:right}
+.srr-score small{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
+
+@media(max-width:720px){
+  .stu-name-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stu-pick-btn{padding:9px 11px}
+  .stu-pick-btn .sp-name{font-size:17px}
+  .stu-pass-row{flex-direction:column}
+  .stu-box-pair,.stu-bot-list,.stu-works-grid,.stu-podium-mini{grid-template-columns:minmax(0,1fr)}
+  .stu-podium-mini .rank-1{order:-1}
+  .stu-vote-bar{top:106px}
+}

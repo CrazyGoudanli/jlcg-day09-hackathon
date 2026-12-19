@@ -1,0 +1,458 @@
+/* 老师端投影布局。共用的学员端样式保持独立。 */
+:root {
+  --bar: clamp(66px, 8.5dvh, 96px);
+  --edge: max(6.25vw, (100vw - 1640px)/2);
+  --accent-bg: radial-gradient(ellipse 50% 55% at 50% 50%, #ffc4220a, transparent);
+  --body-size: clamp(18px, 1.43vw, 28px);
+  --control: clamp(16px, 1.16vw, 22px);
+  --rule: 1px solid #ffffff22;
+}
+[hidden] {display:none!important}
+html:has(dialog[open], .gate-overlay.open, .photo-overlay.open) {overflow:hidden}
+body {background:#070708}
+button:disabled {opacity:.5; cursor:default}
+.topbar {background:#080809ed; border-bottom:1px solid #ffffff12}
+.stage-bar, .stage-tools, #btn-student-qr, .tool-list button, .tool-menu summary, .actions,
+.scene-head, .scene-foot, .stamp, .text-link, .sheet-row, .sheet-top, .segment {display:flex; align-items:center}
+.stage-bar {margin:auto; width:min(92%,1760px); height:var(--bar); display:grid; grid-template-columns:1fr auto 1fr}
+.brand-meta {width:fit-content; gap:1vw; font-size:clamp(17px,1.35vw,25px)}
+.brand-logo {width:clamp(85px,7vw,124px)}
+.brand-meta span {padding-left:1vw}
+.h-minimap {gap:clamp(25px,3.05vw,62px)}
+.map-node {font-size:clamp(16px,1.2vw,24px); padding:0 .22em; color:#adaeb4}
+.map-node.active:after {inset:auto 0 -1px; height:2px; box-shadow:none}
+.stage-tools {justify-self:end; gap:10px; font-size:var(--control)}
+#btn-student-qr {gap:.55em; font-weight:500; white-space:nowrap}
+#btn-student-qr:hover {color:var(--gold)}
+#btn-fullscreen,.tool-menu summary {width:36px; height:40px; justify-content:center; color:#bfc0c6; font-size:var(--control)}
+.tool-menu {border:0; margin:0; padding:0; position:relative}
+.tool-menu summary:hover,#btn-fullscreen:hover {color:white}
+.tool-menu[open] summary .icon {transform:none; color:var(--gold)}
+.tool-menu .status-dot {position:absolute; top:5px; right:0; height:6px; width:6px}
+.tool-list {position:absolute; top:calc(100% + 12px); right:0; width:260px; padding:8px; border-radius:16px; background:#18181b; border:var(--rule); box-shadow:0 14px 50px #000b}
+.tool-list button {width:100%; padding:12px; gap:12px; font-size:16px; border-radius:9px}
+.tool-list small {margin-left:auto; color:var(--ink-2)}
+.tool-list button:hover,.close-sheet:hover {background:#ffffff10}
+.tool-list .on .icon {color:var(--gold)}
+
+/* Each scene grows with the projector. Long custom titles can expand the page. */
+.projection {margin-inline:var(--edge)}
+.projection .view-panel.active {display:flex; flex-direction:column; min-height:calc(100dvh - var(--bar) - 1px)}
+.scene-head,.scene-foot {justify-content:space-between; gap:20px; min-height:clamp(80px,12dvh,144px); font-size:var(--control); color:var(--ink-2)}
+.scene-foot {border-top:var(--rule); min-height:clamp(88px,13.5dvh,156px); padding:15px 0}
+.stamp {gap:1em; color:#b5b5bc; font:500 var(--control)/1.4 var(--font-body); font-variant-numeric:tabular-nums; letter-spacing:.04em}
+.stamp b {color:var(--gold); font-size:1.08em; letter-spacing:.075em}
+.stamp:before {content:""; width:2em; height:1px; background:#ffffff52}
+.stamp b {order:-1}
+.actions {gap:clamp(18px,2.15vw,44px); flex-wrap:wrap}
+.actions:has(.btn+.btn) {gap:14px}
+.projection .btn {min-height:3em; padding:.65em 1.55em; border-radius:12px; font-size:clamp(17px,1.32vw,25px); gap:1em; background:#ffffff08; color:white}
+.projection .btn:hover {background:#ffffff14}
+.projection .btn-primary {color:#100e04; background:var(--gold); font-weight:700; min-width:8em}
+.projection .btn-primary:hover {background:#ffe743}
+.text-link {gap:.55em; white-space:nowrap; min-height:2.6em; color:#cdced3; font-size:var(--control); font-weight:500}
+.text-link:hover {color:var(--gold)}
+.text-link [data-icon=down] {font-size:.85em; opacity:.75}
+
+/* Opening poster and three short steps */
+.opening {flex:1; display:flex; align-items:center; position:relative; isolation:isolate; padding:5dvh 0}
+.cover-art {position:absolute; inset:0 calc(-1 * var(--edge)); overflow:hidden; pointer-events:none; z-index:-1; background:radial-gradient(ellipse 32% 50% at 71% 55%, #ffc51c13, transparent), var(--bg)}
+.cover-art img {position:absolute; left:72%; top:50%; transform:translate(-50%,-50%); width:min(53vw,89dvh,990px); mix-blend-mode:screen; animation:float 7s ease-in-out infinite; mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+#snow-canvas {opacity:.58}
+.opening .stamp b,.closing .stamp b {font:700 1.02em var(--font-mono)}
+.opening-copy {padding-left:1.25vw}
+.opening h1 {font-size:clamp(76px,min(7.55vw,13.4dvh),150px); line-height:1.09; letter-spacing:-.035em; margin:.25em 0 .22em -.03em}
+.twinkle {width:.59em; margin:.1em 0 0 .15em}
+.opening p {color:#cbccd1; font-size:clamp(19px,1.55vw,31px); letter-spacing:.02em}
+.opening p strong {color:white; font-weight:600}
+.opening .actions {margin-top:clamp(26px,4.8dvh,68px)}
+.opening .text-link {font-size:clamp(17px,1.28vw,24px)}
+.route {display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; border-top:var(--rule); min-height:clamp(125px,19.5dvh,236px); gap:2vw; padding:2dvh 0}
+.route-stop {display:flex; align-items:center; gap:1.4vw; justify-content:center}
+.route-stop .object-art {width:clamp(68px,min(6.35vw,11.8dvh),118px); flex:none}
+.route-stop h2 {font-size:clamp(21px,1.78vw,36px)}
+.route-stop p {color:var(--ink-2); font-size:clamp(15px,1.18vw,24px); margin-top:.4em}
+.route>.icon {width:1.9vw; height:auto; color:#77777e; stroke-width:1.4}
+
+/* Draw */
+.drawing,.sprint,.results {flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2dvh 0 4dvh}
+.drawing {gap:clamp(20px,3.8dvh,50px)}
+.drawing h1,.results h1 {font-size:clamp(42px,min(4.45vw,7.6dvh),85px)}
+#slot-who {display:flex; align-items:center; gap:.25em}
+#slot-who .icon {width:.54em; height:.54em; color:#b4b4b8}
+#slot-who:hover .icon {color:var(--gold)}
+.draw-frame {position:relative; width:min(91%,1360px)}
+.draw-pair {display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:2vw}
+.ticket {background:radial-gradient(ellipse at 50% 20%,#ffcc0010,transparent 65%),linear-gradient(150deg,#19191c,#0e0e10); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6dvh; border:1px solid #ffffff20; border-radius:clamp(18px,1.6vw,32px); padding:2.6dvh 2.2vw; height:100%; min-height:clamp(260px,39dvh,485px); min-width:0}
+.ticket .object-art {width:clamp(100px,min(12vw,18dvh),212px); margin:0}
+.drawn .ticket .object-art,.spinning .ticket .object-art {width:clamp(62px,10.8dvh,130px)}
+.ticket-label {font-size:var(--control); color:var(--gold); font-weight:600; letter-spacing:.08em; margin-bottom:.4em}
+.ticket h2 {font-size:clamp(24px,min(2.15vw,3.65dvh),42px); line-height:1.4; text-wrap:balance; overflow-wrap:anywhere}
+.join {font:300 clamp(38px,3.6vw,72px)/1 var(--font-body); color:#b4b4bb}
+.draw-hint {color:#e3e3e8; display:flex; align-items:center; gap:.65em; font-size:var(--body-size); text-wrap:balance; max-width:92%}
+.draw-hint i {color:var(--gold)}
+.draw-frame .machine-lever {right:-53px; display:flex}
+.draw-frame .lever-knob {box-shadow:0 0 22px #ffdd0026}
+
+/* Countdown */
+.sprint {background:var(--accent-bg); padding-bottom:5dvh}
+.sprint h1 {color:var(--gold); font-size:clamp(32px,3vw,60px)}
+#battle-clock-digits,#pitch-timer-digits {font:700 clamp(120px,min(16vw,27dvh),310px)/1.08 "Helvetica Neue",Arial,sans-serif; letter-spacing:.005em; font-variant-numeric:tabular-nums; margin:.045em 0 .09em}
+.sprint.urgent #battle-clock-digits {color:var(--gold)}
+#battle-phase-alert {font-size:clamp(22px,1.9vw,38px); text-wrap:balance; color:#e3e3e6}
+.progress-track {width:min(80%,1170px); margin-top:clamp(38px,7.5dvh,105px)}
+.meter {height:6px; border-radius:4px; background:#ffffff22; position:relative}
+.meter:after {content:""; position:absolute; top:0; bottom:0; left:20%; width:60%; border-inline:6px solid #080808; box-sizing:border-box}
+#runner-bar-fill {height:100%; background:var(--gold); border-radius:4px}
+#battle-phase-cards {display:grid; grid-template-columns:20% 60% 20%; margin-top:1.8dvh; font-weight:600; font-size:var(--body-size); color:#a5a5ae}
+#battle-phase-cards span.active {color:var(--gold)}
+#battle-phase-cards small {display:inline-block; margin-left:.4em; font-size:.82em; font-weight:400}
+
+/* Live pitch */
+.pitch-scene {flex:1; display:grid; grid-template-columns:minmax(0,1fr) 36%; align-items:center; gap:6vw; padding:2dvh 2.4vw 5dvh; background:radial-gradient(ellipse 19% 44% at 81% 48%,#ffcb0010,transparent)}
+.pitch-copy h1 {font-size:clamp(56px,min(6.1vw,11dvh),110px); overflow-wrap:anywhere}
+#pitch-work-title {font-size:clamp(24px,2.12vw,42px); margin:.38em 0 0; text-wrap:balance; color:#d0d0d7; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere}
+#pitch-timer-row {display:flex; align-items:center; gap:1.45vw; margin:5dvh 0 1.7dvh}
+#pitch-timer-row .ring-svg {width:min(6.6vw,12dvh,130px)}
+#pitch-timer-digits {font-size:clamp(68px,min(7.6vw,13.2dvh),148px); margin:0}
+#pitch-timer-row.warn #pitch-timer-digits {color:var(--gold)}
+#pitch-timer-row.warn .ring-fg {stroke:var(--gold)}
+.time-mode {display:grid; gap:.15em; padding-left:1.6vw; border-left:var(--rule); margin-left:.5vw; font-size:var(--control)}
+.time-mode button {text-align:left; padding:.22em 0; color:#bdbdc5; white-space:nowrap}
+.time-mode button[aria-pressed=true] {color:var(--gold); font-weight:600}
+.time-mode button:hover {text-decoration:underline; text-underline-offset:4px}
+#pitch-timer-label {font-size:clamp(19px,1.65vw,32px); color:#d2d2d7}
+.play-area {text-align:center; display:grid; justify-items:center}
+.work-qr {width:min(100%,40dvh,470px); display:grid; place-items:center; border-radius:20px; aspect-ratio:1; overflow:hidden; background:#ffffff07; box-shadow:inset 0 0 0 1px #ffffff22}
+.work-qr canvas {width:100%; height:100%; image-rendering:pixelated}
+.work-qr canvas:not([hidden])+i {display:none}
+.work-qr i {font-size:min(8vw,12dvh); color:#727278}
+#pitch-qr-caption {margin-top:2.4dvh; font:700 clamp(22px,1.85vw,36px) var(--font-title)}
+.play-area .text-link {color:var(--ink-2)}
+.play-area .text-link:hover {color:var(--gold)}
+
+/* Podium and closing poster */
+.results {padding-top:0; background:var(--accent-bg)}
+.results>p {font-size:var(--body-size); color:#c2c2c9; margin-top:.5em}
+#podium-stage {width:min(94%,1400px); gap:1.2vw; margin-top:2dvh; padding:0; background:none; flex-direction:row; align-items:end}
+.place {flex:1; min-width:0; --metal:#dedee7; --lift:3dvh}
+.rank-1 {--metal:var(--gold); --lift:6dvh}
+.rank-3 {--metal:#e8af85; --lift:0px}
+.place .object-art {width:clamp(80px,13.6dvh,200px); margin:0 auto 1.8dvh}
+.rank-1 .object-art {width:clamp(96px,16dvh,243px)}
+.stand {padding:1.9dvh .55vw .8dvh; border-radius:18px 18px 0 0; border-top:2px solid var(--metal); background:linear-gradient(color-mix(in srgb,var(--metal) 11%,#101011),transparent); min-height:calc(max(134px,19dvh) + var(--lift))}
+.rank-name {color:var(--metal); font-size:clamp(19px,1.66vw,32px); font-weight:600; letter-spacing:.1em}
+.stand h2 {margin:.24em 0; font-size:clamp(29px,2.8vw,55px); color:#9a9aa0; overflow-wrap:anywhere}
+.stand .prize {font-size:clamp(16px,1.32vw,26px)}
+.stand .score {color:var(--ink-2); margin-top:.35em; font-size:.96em}
+.place.open h2 {color:white}
+.rank-1.open h2 {color:var(--gold)}
+.rank-1.open .stand {box-shadow:0 -24px 100px #ffdd0014}
+.closing {flex:1; display:grid; grid-template-columns:51% 49%; align-items:center; padding:4dvh 1.25vw}
+.closing h1 {font-size:clamp(48px,5vw,95px); margin:2.6dvh 0 5dvh}
+.closing h1 em {margin-right:.2em}
+.closing img {width:119%; margin-left:-7%; mix-blend-mode:screen; mask-image:radial-gradient(ellipse,#000 58%,transparent 74%); pointer-events:none}
+#followup-grid details {margin:0; padding:2.3dvh 0}
+#followup-grid summary {justify-content:flex-start; font-size:clamp(21px,1.8vw,36px); gap:1.65em; font-weight:500}
+#followup-grid summary span {font-size:.78em; color:var(--gold); white-space:nowrap}
+#followup-grid .icon {margin-left:auto; color:#8c8c96; width:.82em}
+#followup-grid p {font-size:var(--control); color:var(--ink-2)}
+
+
+/* On-demand tools */
+:focus-visible {outline:2px solid #ffe97b; outline-offset:3px}
+.gate-input:focus-visible {outline:0; box-shadow:0 0 0 3px #ffde0014}
+.format-visual-card .object-art {margin-bottom:12px}
+.format-visual-card>p {font-size:clamp(17px,1.35vw,24px); color:#d1d1d6}
+.format-visual-card .example-type {color:var(--gold); font-size:var(--control)}
+.format-visual-card h4 {font-size:clamp(22px,1.78vw,33px); text-wrap:balance}
+.sheet .donut-card h4 {margin-top:0}
+.sheet .donut-card p {text-wrap:pretty}
+.sheet .kt-sign .icon {margin-bottom:6px}
+.sheet .kt-sign h4 {margin-top:4px}
+
+.sheet {width:min(880px,92vw); max-width:96vw; max-height:88dvh; margin:auto; padding:clamp(20px,2.6vw,44px); border:var(--rule); border-radius:22px; background:#131315; box-shadow:0 32px 80px #0008; color:var(--paper); overscroll-behavior:contain}
+.sheet::backdrop {background:#030305bc; backdrop-filter:blur(14px)}
+.sheet.wide {width:min(1360px,94vw)}
+.sheet[open] {animation:arrive .18s ease-out}
+.sheet>div:first-child,.sheet-row {display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:22px}
+.sheet-row {flex-wrap:wrap; margin-block:22px}
+.sheet-row:last-child {margin-bottom:0}
+.sheet h2,.sheet>div:first-child h3 {font-size:clamp(24px,2.15vw,40px); overflow-wrap:anywhere}
+.sheet>div:first-child h3 {margin-top:6px}
+.sheet>h3 {color:var(--gold); margin:1.4em 0 .45em; font-size:clamp(19px,1.42vw,26px); overflow-wrap:anywhere}
+.sheet>p,.sheet-note {color:#cacacf; font-size:clamp(17px,1.28vw,23px); white-space:pre-line; overflow-wrap:anywhere; line-height:1.7}
+.sheet>p+.btn,.sheet>.btn-group:last-child {margin-top:20px}
+.close-sheet {width:40px; height:40px; flex:none; color:#c8c8cf; font:300 29px/1 Arial,sans-serif; border-radius:50%; background:#ffffff09}
+#btn-back-to-stage {margin:0; float:none}
+.sheet .card,.sheet .bot-card,.sheet .kt-sign,.sheet .submit-tile:not(.submitted),.sheet .roster-btn:not(.selected),.sheet .queue-item:not(.current) {background-color:#1c1c20}
+.sheet .roster-btn:hover,.sheet .queue-item:hover,.sheet .submit-tile:hover {border-color:var(--gold)}
+.segment {width:fit-content; padding:4px; gap:4px; background:#080809; border-radius:12px}
+.segment button {padding:9px 22px; font-size:17px; border-radius:9px; color:#c1c1c7; font-weight:500; white-space:nowrap}
+.segment button[aria-pressed=true] {background:#303034; color:var(--gold); font-weight:700}
+.segment button:hover {color:white}
+.agenda,#overview-formats,#overview-prizes,#judge-dimensions,.scroll-table {margin-top:24px}
+.agenda {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,1fr); grid-auto-flow:column; column-gap:4vw}
+.agenda button {display:flex; align-items:center; gap:1.35em; padding:1.35em .35em; font-size:clamp(16px,1.38vw,26px); border-top:var(--rule); text-align:left}
+.agenda button:hover {background:#ffffff07}
+.agenda time {color:var(--gold); font-variant-numeric:tabular-nums; white-space:nowrap}
+.agenda .icon {margin-left:auto; color:var(--ink-3); width:1em}
+.sheet .roster-list,.sheet .queue-list {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.sheet .roster-btn,.sheet .queue-item {display:flex; justify-content:space-between; align-items:center; gap:5px; padding:10px 16px; font-weight:500; font-size:17px}
+.sheet .roster-btn small {opacity:.75}
+.roster-btn.done:not(.selected) small {color:var(--gold)}
+.scroll-table {overflow:auto}
+.scroll-table .data-table {min-width:1020px}
+#pitch-info .url-input-row {margin-top:22px; gap:10px}
+#btn-view-handoff {margin-top:16px}
+#modal-student-qr {width:min(1100px,94vw)}
+.qr-modal-grid {grid-template-columns:40% minmax(0,1fr); gap:4vw}
+.qr-big-frame {max-width:none; padding:10px}
+.pass-display {padding:0; display:block; background:none; border:0}
+.pass-display span {font-size:20px}
+.pass-display strong {display:block; font-size:clamp(44px,5.4vw,98px); margin-top:.13em; overflow-wrap:anywhere}
+.qr-steps-text {color:var(--paper); font-size:var(--body-size)}
+.live-stats-strip {font:500 16px/1.65 var(--font-body); padding:12px 0; border-top:var(--rule); background:none; border-radius:0; color:var(--ink-2)}
+.url-copy-bar input {min-width:120px}
+.settings-grid details {margin-top:0}
+.gate-card {border-color:#ffffff1a; background:linear-gradient(150deg,#1c1c1e,#101011)}
+.gate-overlay {background:radial-gradient(ellipse 50% 55% at 50% 25%,#ffde0010,transparent),#070708; overflow:auto}
+.gate-error:empty {display:none}
+.gate-footer {margin-top:26px; padding-top:22px}
+.gate-student-link {color:#bdbdc6}
+.gate-student-link:hover {color:var(--gold)}
+.gate-form .btn {width:100%}
+
+@media(max-width:1150px) {
+  :root {--edge:4.8vw}
+  .stage-bar {width:94%}
+  .stage-tools {gap:5px}
+  .brand-meta span {display:block}
+  .route {gap:1vw}
+  .route-stop {gap:1vw}
+  .route-stop p {font-size:14px}
+  .ticket {padding-inline:1.6vw}
+  .draw-frame {width:88%}
+  .progress-track {width:90%}
+  #battle-phase-cards small {margin-left:.15em}
+  .pitch-scene {gap:3vw; padding-inline:1vw}
+  .time-mode {font-size:15px}
+  #podium-stage {width:100%}
+  .stand .score {font-size:14px}
+}
+@media(min-width:851px) and (max-height:800px) {
+  .results {padding-bottom:1.2dvh}
+  .sprint {padding-block:1dvh 3dvh}
+  .sprint h1 {font-size:min(3vw,5dvh)}
+  .drawing {padding-block:1dvh 2.5dvh; gap:3dvh}
+  .scene-foot {min-height:12.5dvh}
+  .ticket {min-height:37dvh}
+  .sheet .roster-btn,.sheet .queue-item {padding-block:7px}
+  .agenda button {padding:.95em .3em}
+  .sheet .donut-card,.sheet .kt-sign {padding:16px}
+  .sheet .kt-sign p {font-size:15px}
+  .sheet .kt-sign .icon {width:28px; height:28px}
+  .sheet .format-visual-card .object-art {width:82px}
+
+}
+@media(min-width:851px) and (max-aspect-ratio:4/3) {
+  .opening,.closing {flex:1; padding-block:6dvh}
+  .opening h1 {font-size:8vw}
+  .opening p {font-size:1.8vw}
+  .cover-art img {width:54vw}
+  .route {min-height:17dvh}
+  .ticket {min-height:32dvh}
+  .rank-1 .object-art {width:15vw}
+  .place:not(.rank-1) .object-art {width:12vw}
+  .stand {min-height:calc(15dvh + var(--lift))}
+  #battle-phase-cards small {display:block}
+  .closing h1 {font-size:5vw}
+  #followup-grid summary {gap:1em; font-size:2vw}
+}
+@media(min-width:851px) and (max-height:680px) {
+  :root {--bar:56px; --control:15px}
+  .scene-head,.scene-foot {min-height:68px; padding-block:10px}
+  .projection .btn {font-size:16px; min-height:44px}
+  .opening {padding:3dvh 0}
+  .opening h1 {font-size:min(6vw,12dvh)}
+  .route {min-height:105px}
+  .sprint {padding:0}
+  .progress-track {margin-top:4dvh}
+  #battle-clock-digits {font-size:24dvh}
+  #battle-phase-alert {font-size:22px}
+  .stand {min-height:calc(110px + var(--lift)); padding-block:7px}
+  .stand h2 {font-size:26px; margin:.12em 0}
+  .rank-name,.stand .prize,.stand .score {font-size:16px}
+  .results h1,.drawing h1 {font-size:38px}
+  .results>p,.ticket-label {font-size:16px; margin:0}
+  .ticket h2 {font-size:21px}
+  .drawing {gap:2dvh}
+  .closing img {max-height:68dvh; object-fit:contain}
+}
+@media(max-width:945px) {
+  .stage-bar {grid-template-rows:1fr; grid-template-columns:1fr auto 1fr}
+  .h-minimap {grid-area:auto; gap:2vw}
+  .brand-meta span {display:none}
+  .map-node {font-size:15px}
+  #btn-student-qr {font-size:14px}
+  .sheet .submit-wall {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sheet .bot-pipeline,.sheet .kt-grid {grid-template-columns:1fr 1fr}
+  .agenda {display:flex; flex-direction:column}
+  .agenda button {padding:.85em .3em}
+  .time-mode {font-size:14px}
+  .route-stop p {font-size:13px}
+  .sheet .btn-group {flex-wrap:wrap}
+}
+@media(max-width:850px) {
+  :root {--bar:102px; --edge:5vw; --control:15px}
+  .stage-bar {grid-template-columns:1fr auto; grid-template-rows:55px 1fr; width:90%}
+  .brand-meta span {display:block; padding-left:10px}
+  .brand-meta {gap:10px}
+  .stage-tools {gap:6px}
+  #btn-fullscreen,.tool-menu summary {width:32px}
+  .h-minimap {grid-area:2/1/3/3}
+  .stamp {font-size:14px; gap:.72em}
+  .scene-head,.scene-foot {min-height:76px; gap:14px}
+  .projection .btn {font-size:16px; padding:.6em 1.1em; min-height:46px}
+  .opening {padding:42px 0}
+  .opening h1 {font-size:9vw}
+  .opening p {font-size:16px}
+  .opening .actions {gap:14px}
+  .opening .text-link {font-size:15px}
+  .cover-art img {width:55vw; left:73%}
+  .route {min-height:17dvh; padding:20px 0}
+  .route-stop {text-align:center; flex-direction:column}
+  .route-stop h2 {font-size:19px}
+  .route-stop .object-art {width:72px}
+  .draw-frame {width:100%}
+  .draw-frame .machine-lever {display:none}
+  .draw-hint {font-size:17px}
+  .ticket {min-height:270px}
+  .ticket h2 {font-size:21px}
+  #battle-phase-cards small {display:block}
+  #battle-clock-digits {font-size:22vw}
+  .pitch-copy h1 {font-size:6.8vw}
+  .pitch-scene {gap:4vw; padding-inline:0}
+  #pitch-timer-digits {font-size:8vw}
+  #pitch-timer-label {font-size:17px}
+  .time-mode {font-size:14px}
+  .pitch-copy #pitch-work-title {font-size:20px}
+  .place .object-art {width:14vw}
+  .rank-1 .object-art {width:17vw}
+  .stand {min-height:calc(165px + var(--lift))}
+  .stand h2 {font-size:25px}
+  .rank-name,.stand .prize {font-size:16px}
+  .closing {padding-inline:0}
+  .closing h1 {font-size:5.8vw}
+  #followup-grid summary {font-size:2.45vw; gap:1em}
+  .qr-modal-grid {grid-template-columns:38% minmax(0,1fr)}
+  .qr-big-frame {width:100%}
+}
+@media(max-width:720px) {
+  .stage-bar {width:92%}
+  .brand-meta span {display:none}
+  .stage-tools {gap:10px}
+  #btn-fullscreen {margin-left:6px}
+  .stamp {gap:.6em; font-size:13px}
+  .stamp:before {width:1.35em}
+  .scene-head {min-height:64px; gap:8px}
+  .scene-head .stamp span {display:none}
+  .scene-head .stamp:before {display:none}
+  #panel-pitch .stamp span {display:block}
+  .scene-head .text-link,.scene-head .actions {font-size:14px}
+  .scene-foot {flex-wrap:wrap; padding:15px 0 22px; gap:10px; justify-content:center}
+  .scene-foot>.actions {width:100%; justify-content:center; gap:18px}
+  .scene-foot .btn {flex:1}
+  .text-link {font-size:14px}
+  .opening {padding:22px 0; min-height:370px}
+  .opening-copy {padding:0; width:100%}
+  .opening h1 {font-size:10.3vw; margin:.94em 0}
+  .opening p {font-size:clamp(15px,4vw,20px)}
+  .opening .actions {margin-top:20px; gap:24px}
+  .cover-art img {width:58vw; left:77%; top:calc(50% - 42px)}
+  .route {display:grid; grid-template-columns:1fr; gap:15px; padding-block:22px}
+  .route>.icon {display:none}
+  .route-stop {display:flex; flex-direction:row; gap:18px; justify-content:flex-start; text-align:left}
+  .route-stop .object-art {width:clamp(58px,16vw,80px)}
+  .route-stop p {font-size:15px; margin-top:4px}
+  .drawing {padding:14px 0 24px; gap:20px}
+  .drawing h1,.results h1 {font-size:35px}
+  .draw-pair {grid-template-columns:minmax(0,1fr); gap:12px; position:relative}
+  .ticket {min-height:134px; padding:16px; display:grid; grid-template-columns:24% minmax(0,1fr); gap:12px; text-align:left}
+  .ticket .object-art {width:100%}
+  .ticket h2 {font-size:18px}
+  .ticket-label {font-size:14px; margin-bottom:4px}
+  .join {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:22px; background:#070708; border:var(--rule); border-radius:50%; width:28px; height:28px; line-height:25px}
+  .draw-hint {max-width:100%; font-size:15px; text-align:left}
+  .draw-hint i {flex:none}
+  .sprint {padding:3dvh 0 5dvh}
+  .sprint h1 {font-size:26px}
+  #battle-clock-digits {font-size:24vw; margin:20px 0}
+  #battle-phase-alert {font-size:19px}
+  .progress-track {width:100%; margin-top:40px}
+  #battle-phase-cards {font-size:15px; grid-template-columns:1fr 1fr 1fr}
+  #battle-phase-cards span:first-child {text-align:left}
+  #battle-phase-cards span:last-child {text-align:right}
+  .pitch-scene {grid-template-columns:1fr; text-align:center; gap:22px; padding:12px 0 16px}
+  .pitch-copy h1 {font-size:38px}
+  .pitch-copy #pitch-work-title {font-size:18px}
+  #pitch-timer-row {justify-content:center; gap:14px; margin:18px 0 8px}
+  #pitch-timer-row .ring-svg {width:48px}
+  #pitch-timer-digits {font-size:55px}
+  .time-mode {padding-left:14px}
+  .work-qr {max-width:min(48vw,210px); border-radius:12px}
+  #pitch-qr-caption {font-size:18px; margin-top:10px}
+  #pitch-timer-label {font-size:16px}
+  .results>p {font-size:16px}
+  #podium-stage {flex-direction:column; gap:12px; align-items:stretch; margin-top:22px}
+  .place {display:flex; gap:12px; align-items:center; border:1px solid #ffffff12; background:linear-gradient(125deg,color-mix(in srgb,var(--metal) 10%,#09090a),transparent); border-radius:14px; padding:12px; text-align:left}
+  .rank-1 {order:-1}
+  .place .object-art {width:21vw; max-width:96px; margin:0; flex:none}
+  .stand {min-height:0; background:none; padding:0; border:0}
+  .rank-name,.stand .prize,.stand .score {font-size:14px}
+  .stand h2 {margin:.15em 0; font-size:21px}
+  .closing {display:flex; flex-direction:column-reverse; justify-content:center; padding:16px 0 28px}
+  .closing>div {width:100%}
+  .closing img {max-height:32dvh; width:100%; margin:0 auto; object-fit:contain}
+  .closing h1 {font-size:clamp(34px,9vw,56px); margin:12px 0 26px}
+  #followup-grid summary {font-size:17px}
+  #followup-grid details {padding:16px 0}
+  #panel-finale .scene-foot {justify-content:space-between}
+  #panel-finale .btn {flex:none}
+  .sheet {padding:18px; border-radius:17px; width:94vw; max-height:91dvh}
+  .sheet>div:first-child {margin-bottom:15px}
+  .sheet .grid-3,.sheet .bot-pipeline,.sheet .kt-grid,.qr-modal-grid {grid-template-columns:minmax(0,1fr)}
+  .sheet .submit-wall {grid-template-columns:1fr 1fr}
+  .sheet .roster-btn,.sheet .queue-item {padding:8px; font-size:14px; flex-wrap:wrap}
+  .sheet .segment {width:100%}
+  .sheet .segment button {font-size:14px; padding:8px; flex:1}
+  .sheet .btn {white-space:normal}
+  .sheet .btn-sm {flex-shrink:0}
+  .sheet .kicker {font-size:12px}
+  .agenda button {gap:10px; font-size:14px}
+  .qr-big-frame {max-width:240px}
+  .pass-display {display:flex; align-items:center}
+  .pass-display strong {font-size:36px}
+  .qr-modal-info {gap:10px}
+  .qr-steps-text {font-size:16px}
+  .url-copy-bar input {flex-basis:100%}
+  .gate-brand .edition {font-size:10px}
+}
+
+
+/* Keep the artwork clear of the scrollbars on tablets and wide displays. */
+@media(min-width:721px) and (max-width:850px) {
+  .closing img {width:116%}
+}
+@media(min-width:851px) and (min-aspect-ratio:2/1) {
+  .drawing,.results {gap:1.5dvh; padding-block:0 1dvh}
+  .results {gap:0}
+  .ticket {min-height:35dvh; padding-block:1.6dvh}
+  .ticket h2 {font-size:min(1.85vw,3.3dvh)}
+  .sprint {padding-block:0 1dvh}
+  .sprint h1 {font-size:5dvh}
+  #battle-clock-digits {font-size:25dvh}
+  .progress-track {margin-top:5dvh}
+  .closing img {max-height:66dvh; object-fit:contain}
+  .stand h2 {font-size:min(2.7vw,5dvh)}
+}
