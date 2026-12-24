@@ -83,7 +83,7 @@ body, .stu-body {background:var(--stage-light); background-attachment:fixed}
   isolation:isolate; padding:4vw; overflow:auto; align-items:safe center;
 }
 .gate-card {order:-1; width:min(460px,43%); padding:clamp(26px,3vw,46px)}
-.gate-art, .closing img, .po-art, .stu-box-art {
+.gate-art, .closing img, .stu-box-art {
   mix-blend-mode:screen; pointer-events:none;
   mask-image:linear-gradient(#000 88%,transparent 100%),linear-gradient(90deg,transparent,#000 8% 92%,transparent);
   mask-composite:intersect;
@@ -222,11 +222,149 @@ body, .stu-body {background:var(--stage-light); background-attachment:fixed}
   .champion-copy p {font-size:14px}
 }
 
-.closing h1 em, .photo-overlay h1 {color:#ffd154; text-shadow:0 .024em #916023,0 .045em #412509,0 .09em .16em #000c}
-.photo-overlay {background:radial-gradient(ellipse at 50% 9%,#222225,transparent 65%),#050506; padding-top:3dvh}
-.photo-overlay h1 {font-size:min(8vw,13dvh)}
-.po-art {bottom:-1dvh; height:54dvh}
+.closing h1 em {color:#ffd154; text-shadow:0 .024em #916023,0 .045em #412509,0 .09em .16em #000c}
 
+/* The top 29% of the panorama is sky. Keep the letters above every face. */
+.photo-overlay {
+  --sky: max(29.5dvh, 100dvh - 39.7vw);
+  --ink: #101526;
+  padding: 0;
+  isolation: isolate;
+  background: var(--ink);
+  backdrop-filter: none;
+  color: #fff1d3;
+}
+.po-view {display: contents}
+.photo-overlay .po-art {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: min(100dvh, 56.28vw);
+  object-fit: contain;
+  pointer-events: none;
+}
+.po-heading {
+  container-type: size;
+  width: 100%;
+  height: var(--sky);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: min(1.5cqh, .55dvh);
+  text-shadow: 0 2px 7px #090c16, 0 1px 2px #090c16;
+  font-family: "Songti SC","STSong","SimSun",serif;
+}
+.po-brand {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  font-size: min(8cqh, 2.45vw);
+  font-weight: 700;
+  letter-spacing: .15em;
+  line-height: 1.15;
+}
+.po-brand .po-logo {width: 3.55em; margin: 0}
+.photo-overlay h1 {
+  position: relative;
+  margin: 0;
+  font-size: min(204cqh, 61vw);
+  width: 1em;
+  line-height: 1;
+  transform: translateX(-.025em);
+}
+.po-brush {display: block; width: 100%; height: auto; filter: drop-shadow(0 .008em .005em #34100685)}
+.po-caption {position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden}
+.po-seal {
+  position: absolute;
+  left: 102%;
+  top: 48%;
+  transform: translateY(-50%) rotate(3deg);
+  writing-mode: vertical-rl;
+  padding: .24em .13em .12em;
+  border: 1px solid #ffc192;
+  border-radius: .17em;
+  background: #ab291c;
+  box-shadow: 0 0 0 .09em #9f2817, inset 0 0 .35em #68130578, 0 .1em .3em #2308007a;
+  font: 700 .043em/1 "Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+  letter-spacing: .1em;
+  color: #ffedc9;
+  text-shadow: none;
+  white-space: nowrap;
+}
+.photo-overlay .po-heading p {
+  font: 600 min(7.4cqh, 2.12vw)/1.35 "Songti SC","STSong","SimSun",serif;
+  letter-spacing: .12em;
+  color: #fff2d6;
+}
+.photo-overlay .po-exit {
+  top: max(12px,env(safe-area-inset-top));
+  right: max(14px,env(safe-area-inset-right));
+  bottom: auto;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.photo-overlay .po-exit:is(:hover,:focus-visible) {opacity: 1}
+@media (hover: none) {
+  .photo-overlay .po-exit {opacity: .65; padding: 0; min-width: 40px; min-height: 40px; border-radius: 50%; font-size: 0}
+  .photo-overlay .po-exit::before {content: '×'; font: 24px/1 system-ui}
+}
+@media (max-aspect-ratio: 177/100) {
+  .photo-overlay .po-art {mask-image: linear-gradient(transparent, black 12%)}
+}
+@media (min-aspect-ratio: 179/100) {
+  .photo-overlay::before {
+    content: ""; position: absolute; inset: -5%; z-index: -2;
+    background: url(media/atelier/west-lake-graduates.webp) center/cover;
+    filter: blur(32px) brightness(.55);
+  }
+  .photo-overlay .po-art {left: 50%; transform: translateX(-50%); width: 177.7dvh; mask-image: linear-gradient(90deg,transparent,#000 4% 96%,transparent)}
+}
+@media (max-aspect-ratio: 1/1) {
+  .photo-overlay {background: radial-gradient(ellipse 85% 56% at 50% 45%,#30374c,var(--ink))}
+  .po-heading {gap: 2.4dvh}
+  .photo-overlay h1 {font-size: 78vw}
+  .po-brand {font-size: 4.3vw}
+  .photo-overlay .po-heading p {font-size: 3.38vw}
+}
+@media (max-aspect-ratio: 4/5) {
+  .photo-overlay {--sky: max(30dvh, 100dvh - 129vw); background: #0b1121}
+  .photo-overlay .po-art {
+    height: min(100dvh, 177.68vw);
+    object-fit: cover;
+    object-position: center 68%;
+    mask-image: none;
+  }
+  .po-heading {gap: 1.6dvh}
+  .photo-overlay h1 {font-size: min(78vw, 40dvh)}
+  .po-brand {font-size: min(4.3vw, 2.5dvh)}
+  .photo-overlay .po-heading p {font-size: min(3.38vw, 2dvh)}
+}
+@media (max-aspect-ratio: 9/16) {
+  .photo-overlay .po-art {mask-image: linear-gradient(transparent, black 11%)}
+}
+/* Cropping the sky on tablets brings the moon level with the seal. */
+@media (min-aspect-ratio: 5/8) and (max-aspect-ratio: 4/5) {
+  .photo-overlay h1 {font-size: 50vw}
+  .photo-overlay .po-heading p {font-size: 2.5vw}
+}
+/* A single brush reveal on entry. The finished pose stays still for photos. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.calm) .photo-overlay.open .po-brush {animation: ink-reveal 1.24s ease-out both}
+  body:not(.calm) .photo-overlay.open .po-seal {animation: seal-imprint .28s 1.22s ease-out both}
+}
+@keyframes ink-reveal {
+  0%, 6% {clip-path: inset(0 100% 0 0)}
+  24%, 27% {clip-path: inset(0 74% 0 0)}
+  42%, 45% {clip-path: inset(0 54.5% 0 0)}
+  63%, 66% {clip-path: inset(0 30% 0 0)}
+  84%, 87% {clip-path: inset(0 9.5% 0 0)}
+  100% {clip-path: inset(0)}
+}
+@keyframes seal-imprint {
+  from {opacity: 0; scale: 1.22}
+  to {opacity: 1; scale: 1}
+}
 
 @media(max-width:1150px) {
   #btn-student-qr {padding:.4em .48em; gap:.3em}
@@ -263,8 +401,6 @@ body, .stu-body {background:var(--stage-light); background-attachment:fixed}
   .stu-box-art {width:51%; margin:0 -3%}
   .stu-auth-card .stu-lead {font-size:14px; margin:12px 0 18px}
   .stu-auth-head {margin-bottom:18px; gap:8px}
-  .photo-overlay {padding-top:12dvh}
-  .po-art {bottom:8dvh}
 }
 @media(max-width:430px) {
   .stu-mini-logo {display:none}

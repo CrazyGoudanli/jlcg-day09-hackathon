@@ -6,7 +6,7 @@
   <title>九炼成钢 DAY 09 · 平安夜黑客松</title>
   <link rel="stylesheet" href="styles.css?v=judge18" />
   <link rel="stylesheet" href="stage.css?v=judge18" />
-  <link rel="stylesheet" href="finish.css?v=judge18" />
+  <link rel="stylesheet" href="finish.css?v=jianghu20" />
   <link rel="stylesheet" href="flow.css?v=judge18" />
   <link rel="stylesheet" href="studio.css?v=play6" />
   <link rel="stylesheet" href="studio-camera.css?v=play6"/>
@@ -249,11 +249,20 @@
     <div id="detail-bars"></div><p id="detail-feedback"></p>
   </dialog>
 
-  <div class="photo-overlay" id="photo-overlay">
-    <img src="media/qieman-logo.png" alt="且曼学院" class="po-logo" />
-    <img src="media/atelier/champion.webp" class="po-art" alt=""/>
-    <h1>九炼成钢 AI 共学营</h1>
-    <p>DAY 09 平安夜黑客松 · 圆满结业 · 杭州</p>
+  <div class="photo-overlay" id="photo-overlay" role="region" aria-label="共学营毕业合影">
+    <picture class="po-view">
+      <source media="(max-aspect-ratio: 4/5)" srcset="media/atelier/west-lake-portrait.webp" width="941" height="1672">
+      <img class="po-art" src="media/atelier/west-lake-graduates.webp" width="1672" height="941" alt="十四位侠客在杭州西湖的月色下举杯、抱拳、挥手道别">
+    </picture>
+    <div class="po-heading">
+      <div class="po-brand"><img src="media/qieman-logo.png" alt="且曼学院" class="po-logo">九炼成钢 AI 共学营</div>
+      <h1>
+        <span class="po-caption">毕业快乐！</span>
+        <img class="po-brush" src="media/atelier/graduation-ink.webp" width="1500" height="488" alt="">
+        <span class="po-seal">江湖再见</span>
+      </h1>
+      <p>DAY 09 平安夜黑客松 · 圆满结业 · 杭州</p>
+    </div>
     <button class="btn btn-sm po-exit" id="btn-close-photo-mode">退出合影模式 (ESC)</button>
   </div>
 
