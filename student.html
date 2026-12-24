@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>学员互动端 · 九炼成钢 DAY 09 平安夜黑客松</title>
+  <link rel="stylesheet" href="styles.css?v=judge18" />
+  <link rel="stylesheet" href="student.css?v=judge18" />
+  <link rel="stylesheet" href="finish.css?v=judge18" />
+</head>
+<body class="stu-body">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== 视图 1：学员密码登录 ==================== -->
+  <section class="stu-auth-wrap" id="stu-auth-view">
+    <div class="stu-auth-card">
+      <div class="stu-auth-head">
+        <img src="media/qieman-logo.png" alt="且曼学院" class="brand-logo" />
+        <span class="edition"><b>DAY 09</b> <i></i> STUDENT PORTAL</span>
+      </div>
+      <div class="stu-poster">
+        <h1 aria-label="平安夜黑客松"><span class="event-title" aria-hidden="true"></span></h1>
+        <img class="stu-box-art" src="media/atelier/nightbox.webp" alt="" />
+      </div>
+      <p class="stu-lead">选自己的名字，输入大屏上的课堂口令。</p>
+
+      <div class="stu-step-label">01 · 选择你的名字</div>
+      <div class="stu-name-grid" id="stu-login-grid"></div>
+
+      <form id="stu-login-form" class="stu-login-form" autocomplete="off">
+        <div class="stu-step-label">02 · 输入课堂口令</div>
+        <div class="stu-pass-row">
+          <input type="password" inputmode="text" class="text-input stu-pass-input" id="stu-pass-input" placeholder="输入大屏显示的课堂口令" required />
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-stu-login">进入活动</button>
+        </div>
+        <div class="gate-error" id="stu-login-error"></div>
+      </form>
+
+      <div class="stu-auth-foot">
+        <span class="stu-sync-pill" id="login-sync-pill"><i class="dot"></i><span class="stu-sync-hint" id="login-sync-hint">正在连接课堂状态…</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 2：学员主工作台 ==================== -->
+  <div class="stu-app" id="stu-app-view" hidden>
+    <header class="stu-topbar">
+      <div class="stu-topbar-inner">
+        <div class="stu-me">
+          <img src="media/qieman-logo.png" alt="且曼" class="stu-mini-logo" />
+          <div>
+            <div class="stu-me-name" id="stu-me-name">NO.00 · 呆胶布</div>
+            <div class="stu-me-sub" id="stu-me-sub">课堂操作演示</div>
+          </div>
+        </div>
+        <div class="stu-top-right">
+          <div class="stu-clock-chip" id="stu-clock-chip" title="连接状态与倒计时">
+            <span class="status-dot" id="stu-sync-dot"></span>
+            <span id="stu-clock-text">连接中</span>
+          </div>
+          <button class="btn btn-sm stu-logout-btn" id="btn-stu-logout" title="切换学员">切换</button>
+        </div>
+      </div>
+
+      <nav class="stu-tabs" aria-label="学员操作导航">
+        <button class="stu-tab active" data-stab="submit" aria-controls="spanel-submit" aria-pressed="true"><span data-sicon="upload"></span><span>作业提交</span><small class="tab-badge" id="badge-submit">待提交</small><i class="tab-dot" id="dot-submit"></i></button>
+        <button class="stu-tab" data-stab="rank" aria-controls="spanel-rank" aria-pressed="false"><span data-sicon="awards"></span><span>作品与排名</span><small class="tab-badge" id="badge-rank">待揭晓</small><i class="tab-dot" id="dot-rank"></i></button>
+      </nav>
+    </header>
+
+    <main class="stu-main">
+      <!-- 路演期间顶部自动浮现当前台上选手快捷试玩条 -->
+      <div class="stu-live-stage" id="stu-live-stage" hidden></div>
+
+      <!-- 作业提交 -->
+      <section class="stu-panel active" id="spanel-submit">
+        <div class="card stu-submit-card">
+          <div class="stu-submit-head">
+            <h2>提交参赛作品</h2>
+            <span class="stu-status-pill" id="stu-submit-badge">未提交</span>
+          </div>
+
+          <p class="grade-note">评委团将按 10 个维度（每项 0–10 分，多位评委取均分，满分 100 分）体验作品并打分。重交后自动同步最新版到大屏与打分端。</p>
+          <form id="stu-submit-form" class="stu-form">
+            <label class="field-label">01 · 作品名称
+              <input type="text" class="text-input" id="inp-work-title" placeholder="例如，30 秒解压大作战" maxlength="60" required />
+            </label>
+
+            <div>
+              <div class="field-label" style="margin-bottom:8px;">02 · 提交方式</div>
+              <div class="stu-mode-tabs">
+                <button type="button" class="stu-mode-tab active" data-utype="url">粘贴公网链接</button>
+                <button type="button" class="stu-mode-tab" data-utype="html">上传 HTML 文件</button>
+              </div>
+
+              <div id="box-deliver-url" class="deliver-pane">
+                <input type="text" class="text-input" id="inp-work-url" inputmode="url" aria-label="作品链接" placeholder="粘贴可公开访问的作品链接" />
+              </div>
+
+              <div id="box-deliver-html" class="deliver-pane" hidden>
+                <label class="upload-dropzone" id="html-dropzone">
+                  <input type="file" id="inp-html-file" accept=".html,.htm,text/html" hidden />
+                  <div class="dz-icon" data-sicon="upload"></div>
+                  <div class="dz-title" id="html-file-label">选择或拖入单个 .html 文件</div>
+                  <div class="dz-sub">不超过 900 KB，提交后自动生成试玩链接</div>
+                </label>
+                <details class="paste-html-details">
+                  <summary>也可以直接粘贴 HTML 代码</summary>
+                  <textarea class="text-input stu-textarea" id="inp-work-html-raw" rows="5" placeholder="将 <!DOCTYPE html>... 完整代码粘贴到这里即可自动托管"></textarea>
+                </details>
+              </div>
+            </div>
+
+            <label class="field-label">03 · 作品亮点或彩蛋提示（选填）
+              <input type="text" class="text-input" id="inp-work-note" placeholder="例如，满 80 分解锁平安夜彩蛋" maxlength="100" />
+            </label>
+
+            <div class="field-label">
+              <div class="handoff-label-row">
+                <label for="inp-handoff-md">04 · 交接文档（选填加分）</label>
+                <label class="btn btn-sm handoff-file-btn">
+                  上传 .md / .txt / .zip
+                  <input type="file" id="inp-handoff-file" accept=".md,.txt,.zip,text/markdown,text/plain,application/zip,application/x-zip-compressed" hidden />
+                </label>
+              </div>
+              <div class="handoff-zip-bar" id="handoff-zip-bar" hidden></div>
+              <textarea class="text-input stu-textarea" id="inp-handoff-md" rows="3" placeholder="粘贴交接内容，或上传 HANDOFF.md / .zip 压缩包（≤ 2 MB）"></textarea>
+            </div>
+
+            <div class="stu-submit-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-do-submit">提交作品</button>
+              <a class="btn btn-lg" id="btn-preview-my-work" href="#" target="_blank" rel="noopener" hidden>预览我的作品 ↗</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 作品与最终排名 -->
+      <section class="stu-panel" id="spanel-rank">
+        <!-- 冠军与总榜（老师揭晓后自动展示） -->
+        <div id="stu-leaderboard-box"></div>
+
+        <div class="stu-works-grid" id="stu-works-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js?v=judge18"></script>
+  <script src="data.js?v=judge18"></script>
+  <script src="art.js?v=judge18"></script>
+  <script src="sync.js?v=judge18"></script>
+  <script src="flow.js?v=judge18"></script>
+  <script src="student.js?v=judge18"></script>
+</body>
+</html>

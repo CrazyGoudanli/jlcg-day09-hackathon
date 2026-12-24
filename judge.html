@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>评委打分端 · 九炼成钢 DAY 09 平安夜黑客松</title>
+  <link rel="stylesheet" href="styles.css?v=judge18" />
+  <link rel="stylesheet" href="finish.css?v=judge18" />
+  <link rel="stylesheet" href="judge.css?v=judge18" />
+</head>
+<body class="jdg-body" data-surface="judge">
+  <!-- ==================== 视图 1：评委身份选择与老师口令鉴权 ==================== -->
+  <section class="jdg-auth-wrap" id="judge-auth-view">
+    <div class="jdg-auth-card">
+      <div class="jdg-auth-head">
+        <img src="media/qieman-logo.png" alt="且曼学院" class="brand-logo" />
+        <span class="edition"><b>DAY 09</b> <i></i> JUDGE CONSOLE</span>
+      </div>
+
+      <div class="jdg-auth-hero">
+        <div>
+          <h1>评委打分台</h1>
+          <p class="jdg-lead">10 个维度独立打分（每项 0–10 分），多位评委实时汇总取均分，自动同步老师大屏与学员端。</p>
+        </div>
+      </div>
+
+      <div class="jdg-step-label">01 · 选择你的评委身份</div>
+      <div class="jdg-pick-grid" id="judge-pick-grid" role="radiogroup" aria-label="选择评委身份"></div>
+
+      <div class="jdg-custom-box" id="judge-custom-box" hidden>
+        <label class="field-label">自定义评委署名
+          <input type="text" class="text-input" id="judge-custom-name" maxlength="20" placeholder="例如：王老师 / 特邀评委" />
+        </label>
+      </div>
+
+      <form id="judge-login-form" class="jdg-login-form" autocomplete="off">
+        <div class="jdg-step-label">02 · 输入老师控场口令</div>
+        <div class="jdg-pass-row">
+          <input type="password" class="text-input jdg-pass-input" id="judge-pass-input" placeholder="输入老师控场口令" required />
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-judge-login">进入打分台</button>
+        </div>
+        <div class="gate-error" id="judge-login-error" role="alert"></div>
+      </form>
+
+      <div class="jdg-auth-foot">
+        <span class="jdg-sync-pill" id="judge-auth-sync-pill">
+          <i class="dot"></i>
+          <span id="judge-auth-sync-text">正在连接课堂状态…</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 2：评委十维打分主工作台 ==================== -->
+  <div class="jdg-app" id="judge-app-view" hidden>
+    <header class="jdg-topbar">
+      <div class="jdg-topbar-inner">
+        <div class="jdg-me">
+          <img src="media/qieman-logo.png" alt="且曼" class="jdg-mini-logo" />
+          <div class="jdg-me-copy">
+            <div class="jdg-me-name" id="judge-me-name">评委</div>
+            <div class="jdg-me-sub" id="judge-me-sub">十维实时打分</div>
+          </div>
+        </div>
+        <div class="jdg-top-right">
+          <div class="jdg-clock-chip" id="judge-clock-chip" title="云端连接与路演倒计时">
+            <span class="status-dot" id="judge-sync-dot"></span>
+            <span id="judge-clock-text">已联机</span>
+          </div>
+          <button type="button" class="btn btn-sm jdg-logout-btn" id="btn-judge-logout" title="切换评委身份或退出">切换评委</button>
+        </div>
+      </div>
+
+      <nav class="jdg-tabs" aria-label="评委工作台导航">
+        <button type="button" class="jdg-tab active" data-jtab="score" aria-pressed="true">
+          <span data-jicon="medal"></span>
+          <span>十维打分</span>
+          <small class="jdg-tab-badge" id="badge-my-progress">0/16</small>
+        </button>
+        <button type="button" class="jdg-tab" data-jtab="board" aria-pressed="false">
+          <span data-jicon="awards"></span>
+          <span class="jtab-label-full">实时总榜与评委进度</span>
+          <span class="jtab-label-short">实时总榜</span>
+          <small class="jdg-tab-badge" id="badge-all-progress">0人出分</small>
+        </button>
+      </nav>
+    </header>
+
+    <main class="jdg-main">
+      <!-- 路演同步跟随条（大屏处于快闪路演时自动显示） -->
+      <div class="jdg-live-bar" id="judge-live-bar" hidden>
+        <div class="jlb-info">
+          <div class="jlb-tag" id="jlb-tag">🎤 正在台上路演</div>
+          <div class="jlb-title" id="jlb-title">—</div>
+        </div>
+        <div class="jlb-actions">
+          <label class="jlb-follow-toggle" title="无未保存草稿时，随大屏自动切到当前台上选手">
+            <input type="checkbox" id="chk-auto-follow" checked />
+            <span>自动跟随</span>
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-jump-speaker">切到台上选手</button>
+          <span class="jdg-pill gold" id="pill-on-speaker" hidden>正在给 TA 打分</span>
+        </div>
+      </div>
+
+      <!-- ==================== Tab 1：逐项打分 ==================== -->
+      <section class="jdg-panel active" id="jpanel-score">
+        <div class="jdg-workspace">
+          <!-- 左侧名单栏（桌面常驻） -->
+          <aside class="jdg-sidebar" aria-label="参赛学员列表">
+            <div class="jdg-side-head">
+              <div class="jdg-filter-bar" role="group" aria-label="名单排序与筛选">
+                <button type="button" class="jdg-filter-btn active" data-jfilter="pitch">出场顺</button>
+                <button type="button" class="jdg-filter-btn" data-jfilter="unscored">待我评</button>
+                <button type="button" class="jdg-filter-btn" data-jfilter="id">学号顺</button>
+              </div>
+            </div>
+            <div class="jdg-roster-list" id="judge-roster-list"></div>
+          </aside>
+
+          <!-- 右侧核心打分面板 -->
+          <div class="jdg-stage">
+            <!-- 移动端顶部快速切人条 -->
+            <div class="jdg-mobile-nav">
+              <button type="button" class="btn btn-sm" id="btn-prev-stu">← 上一位</button>
+              <button type="button" class="jdg-mobile-picker" id="btn-open-roster-sheet">
+                <span id="mobile-cur-label">NO.01</span>
+                <small id="mobile-cur-progress">选择学员 ▾</small>
+              </button>
+              <button type="button" class="btn btn-sm" id="btn-next-stu">下一位 →</button>
+            </div>
+
+            <!-- 当前学员与作品概览卡 -->
+            <article class="card jdg-student-card">
+              <div class="jsc-top">
+                <div class="jsc-who">
+                  <div class="jsc-badges">
+                    <span class="jdg-pill gold" id="jsc-order-pill">#01</span>
+                    <span class="jdg-pill" id="jsc-sub-pill">待交卷</span>
+                    <span class="jdg-pill warn" id="jsc-demo-pill" hidden>课堂演示位 · 不计入总排名</span>
+                  </div>
+                  <h2 id="jsc-name">NO.01</h2>
+                  <p class="jsc-industry" id="jsc-industry"></p>
+                </div>
+                <div class="jsc-avg-box">
+                  <span class="jsc-avg-label">当前多评委均分</span>
+                  <strong id="jsc-avg-score">—</strong>
+                  <small id="jsc-avg-meta">暂无评委打分</small>
+                </div>
+              </div>
+
+              <div class="jsc-work-box">
+                <div class="jsc-work-info">
+                  <h3 id="jsc-work-title">暂未提交线上作品（可按现场展示直接打分）</h3>
+                  <p id="jsc-work-note"></p>
+                </div>
+                <div class="jsc-work-acts">
+                  <a class="btn btn-sm btn-primary" id="btn-play-work" href="#" target="_blank" rel="noopener" hidden>试玩作品 ↗</a>
+                  <button type="button" class="btn btn-sm" id="btn-judge-handoff" hidden>交接文档</button>
+                </div>
+              </div>
+
+              <div class="jsc-peer-strip" id="jsc-peer-strip"></div>
+              <div class="jsc-update-notice" id="jsc-update-notice" hidden>
+                ⚠️ 该学员在您上次保存分数后更新了作品，建议点击「试玩作品」复核。
+              </div>
+            </article>
+
+            <!-- 快捷基准与十维打分矩阵 -->
+            <div class="card jdg-rubric-card">
+              <div class="jrc-head">
+                <div class="jrc-legend">
+                  <strong>十维评分表</strong>
+                  <span>0 未实现 · 1–3 雏形 · 4–6 可用 · 7–8 完整 · 9–10 出色</span>
+                </div>
+                <div class="jrc-presets">
+                  <span>快捷基准：</span>
+                  <button type="button" class="jdg-preset-btn" data-preset="6">6分</button>
+                  <button type="button" class="jdg-preset-btn" data-preset="7">7分</button>
+                  <button type="button" class="jdg-preset-btn" data-preset="8">8分</button>
+                  <button type="button" class="jdg-preset-btn" data-preset="9">9分</button>
+                  <button type="button" class="jdg-preset-btn clear" id="btn-clear-draft">清空重选</button>
+                </div>
+              </div>
+
+              <div class="jdg-dim-list" id="judge-dim-list"></div>
+
+              <div class="jdg-comment-wrap">
+                <label class="field-label" for="inp-judge-comment">评委点评 / 一句话建议（选填，将同步至大屏成绩单）</label>
+                <input type="text" class="text-input" id="inp-judge-comment" maxlength="140" placeholder="例如：痛点抓得很准，通关福利券可直接用于门店获客" />
+              </div>
+            </div>
+
+            <!-- 底部悬浮保存栏 -->
+            <div class="jdg-dock">
+              <div class="jdg-dock-total">
+                <div class="jdt-num"><strong id="dock-total-num">0</strong><span>/ 100 分</span></div>
+                <div class="jdt-meta">
+                  <span id="dock-dim-count">已选 0 / 10 项</span>
+                  <span class="jdt-state" id="dock-save-state">未打分</span>
+                </div>
+              </div>
+              <div class="jdg-dock-actions">
+                <button type="button" class="btn btn-sm btn-danger" id="btn-revoke-score" hidden>撤回评分</button>
+                <button type="button" class="btn btn-lg" id="btn-save-next">保存并下一位</button>
+                <button type="button" class="btn btn-primary btn-lg" id="btn-save-score">保存评分</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== Tab 2：实时总榜与评委进度 ==================== -->
+      <section class="jdg-panel" id="jpanel-board">
+        <div class="card jdg-team-card">
+          <div class="jtc-head">
+            <div>
+              <h2>评委团打分进度</h2>
+              <p>多位评委独立打分，每位学员的最终得分为已评评委的平均分（满分 100 分）。</p>
+            </div>
+            <span class="jdg-pill gold" id="board-reveal-pill">大屏未揭晓</span>
+          </div>
+          <div class="jdg-team-grid" id="judge-team-grid"></div>
+        </div>
+
+        <div class="card jdg-board-card">
+          <div class="jtc-head">
+            <div>
+              <h2>全班实时均分榜</h2>
+              <p>点击任意学员可跳回打分台修改你的评分。00 号课堂演示不计入排名。</p>
+            </div>
+          </div>
+          <div class="jdg-board-list" id="judge-board-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 移动端全部学员抽屉弹窗 -->
+  <dialog class="sheet jdg-sheet" id="judge-roster-sheet" aria-labelledby="jrs-title">
+    <div class="jdg-sheet-head">
+      <h3 id="jrs-title">选择打分学员</h3>
+      <button type="button" class="close-sheet" id="btn-close-roster-sheet" aria-label="关闭">×</button>
+    </div>
+    <div class="jdg-filter-bar" style="margin-bottom:12px;">
+      <button type="button" class="jdg-filter-btn active" data-jfilter="pitch">出场顺</button>
+      <button type="button" class="jdg-filter-btn" data-jfilter="unscored">待我评</button>
+      <button type="button" class="jdg-filter-btn" data-jfilter="id">学号顺</button>
+    </div>
+    <div class="jdg-roster-list" id="judge-roster-sheet-list"></div>
+  </dialog>
+
+  <!-- 交接文档查看弹窗 -->
+  <dialog class="sheet jdg-sheet" id="judge-handoff-dialog" aria-labelledby="jhd-title">
+    <div class="jdg-sheet-head">
+      <div>
+        <div class="kicker" id="jhd-kicker">HANDOFF</div>
+        <h3 id="jhd-title">项目交接文档</h3>
+      </div>
+      <button type="button" class="close-sheet" id="btn-close-handoff" aria-label="关闭">×</button>
+    </div>
+    <pre class="jdg-handoff-pre" id="jhd-body"></pre>
+    <div class="btn-group" style="justify-content:flex-end;margin-top:14px;">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-dl-handoff-zip" hidden>下载 ZIP 附件</button>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" id="toast"></div>
+
+  <script src="config.js?v=judge18"></script>
+  <script src="data.js?v=judge18"></script>
+  <script src="art.js?v=judge18"></script>
+  <script src="sync.js?v=judge18"></script>
+  <script src="flow.js?v=judge18"></script>
+  <script src="judge.js?v=judge18"></script>
+</body>
+</html>

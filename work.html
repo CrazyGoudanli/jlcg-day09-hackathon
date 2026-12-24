@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>作品在线试玩 · 九炼成钢平安夜黑客松</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: #070708; color: #fafafa; font-family: "PingFang SC", -apple-system, sans-serif; overflow: hidden; }
+    #work-frame { width: 100vw; height: 100dvh; border: 0; display: block; background: #fff; }
+    .float-pill {
+      position: fixed; right: 12px; bottom: 12px; z-index: 20;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 13px; border-radius: 99px;
+      background: rgba(9, 9, 11, 0.86); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 222, 0, 0.45); color: #fafafa;
+      font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .float-pill b { color: #ffde00; }
+    .float-pill button {
+      background: none; border: 0; color: #aaa; cursor: pointer; font-size: 15px; line-height: 1;
+    }
+    .float-pill button:hover { color: #fff; }
+    .status-screen {
+      height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 24px; text-align: center;
+    }
+    .status-screen h2 { color: #ffde00; font-size: 22px; }
+    .status-screen p { color: #b4b5bd; font-size: 15px; max-width: 420px; line-height: 1.6; }
+    .status-screen a {
+      margin-top: 6px; padding: 11px 22px; border-radius: 10px; background: #ffde00; color: #09090a;
+      text-decoration: none; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-screen" id="status-box">
+    <h2>正在载入参赛作品…</h2>
+    <p>九炼成钢 DAY 09 · 平安夜黑客松</p>
+  </div>
+
+  <iframe id="work-frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads" hidden></iframe>
+
+  <div class="float-pill" id="work-badge" hidden>
+    <span id="work-badge-text"><b>NO.01</b> 作品试玩</span>
+    <button type="button" id="btn-hide-badge" title="隐藏角标">×</button>
+  </div>
+
+  <script src="config.js?v=judge18"></script>
+  <script src="data.js?v=judge18"></script>
+  <script src="sync.js?v=judge18"></script>
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const sid = params.get('sid') || '01';
+      const D = window.HACKATHON_DATA;
+      const SYNC = window.HackathonSync;
+      const stu = D.students.find((s) => s.id === sid);
+      const statusBox = document.getElementById('status-box');
+      const frame = document.getElementById('work-frame');
+      const badge = document.getElementById('work-badge');
+
+      document.getElementById('btn-hide-badge').addEventListener('click', () => { badge.hidden = true; });
+
+      // 安全注入内存版 localStorage/sessionStorage 垫片，防止沙箱 iframe 内 AI 小游戏调用 localStorage 抛错崩溃
+      const STORAGE_SHIM = `<script>(function(){try{var t=window.localStorage;t.getItem('_');}catch(e){var mk=function(){var m={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}};try{Object.defineProperty(window,'localStorage',{value:mk()});Object.defineProperty(window,'sessionStorage',{value:mk()});}catch(_){}}})();<\/script>`;
+
+      try {
+        if (!stu) throw new Error('作品编号无效');
+        const detail = await SYNC.fetchWorkDetail(sid);
+        if (detail && detail.workHtml && detail.workHtml.trim()) {
+          let html = detail.workHtml;
+          if (/<head[^>]*>/i.test(html)) {
+            html = html.replace(/<head([^>]*)>/i, '<head$1>' + STORAGE_SHIM);
+          } else {
+            html = STORAGE_SHIM + html;
+          }
+          document.title = `${detail.workTitle || '参赛作品'} · ${stu.name}`;
+          statusBox.style.display = 'none';
+          frame.srcdoc = html;
+          frame.hidden = false;
+          document.getElementById('work-badge-text').innerHTML =
+            `<b>NO.${stu.id} ${stu.name}</b> · ${(detail.workTitle || '平安夜参赛作品').replace(/</g, '&lt;')}`;
+          badge.hidden = false;
+          return;
+        }
+        if (detail && detail.workUrl && detail.workUrl.trim()) {
+          const target = SYNC.workLink(detail.workUrl);
+          if (!target) throw new Error('请使用参赛作品链接');
+          window.location.replace(target);
+          return;
+        }
+        statusBox.innerHTML = `
+          <h2>NO.${stu.id} · ${stu.name} 暂未上传作品</h2>
+          <p>同学提交单页 HTML 或作品链接后，刷新本页即可直接试玩。</p>
+          <a href="student.html?v=judge18">返回学员互动端</a>`;
+      } catch (err) {
+        statusBox.innerHTML = `
+          <h2>作品加载失败</h2>
+          <p>请检查作品链接后重试。</p>
+          <a href="student.html?v=judge18">返回学员互动端</a>`;
+      }
+    })();
+  </script>
+</body>
+</html>
